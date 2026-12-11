@@ -4,6 +4,13 @@
 
 ### Tutorial collection
 
+- Arrange the photo counts in a worksheet confusion matrix. Use its totals in rate formulas,
+  identify each denominator, and add separate percentage checks for dogs and cats.
+- Explain how to read the confusion matrix and predict the effect of prevalence on precision.
+  Move the stricter search before hypothesis testing and close with a formula reference.
+- Walk students through two misidentified photos, compare denominators, and check the effect of
+  a stricter search. Supply workbook labels and put each reflection beside its evidence.
+
 - Add a synthetic dog-versus-cat photo-search tutorial on classification outcomes and rates, precision,
   recall, sensitivity, specificity, and Type I and Type II errors.
 - Revise the example to use a 100-photo pug-and-Persian-cat audit and clarify each error rate.

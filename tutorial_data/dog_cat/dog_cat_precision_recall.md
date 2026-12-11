@@ -1,15 +1,18 @@
-# Finding your pug in a photo library
+# Find the dog photos
 
-You ask a photo app to find pictures of your pug and leave out pictures of your Persian cat. The
-two animals can confuse an image model: both have round faces and large eyes, but their features
-and coat textures differ. In this synthetic audit, the app finds your Persian cat when it should
-find your pug (a false positive), and misses some pictures of your pug (false negatives). A careful
-human review provides the true animal.
+You search your photo album for dogs. The app finds your Persian cat but misses your pug.
+Which one is the false positive? Which one is the false negative?
 
-The positive class is a photo that truly shows **your pug**. The negative class is a photo that
-truly shows **your Persian cat**. Assume these are the only two classes and that each photo shows
-one animal. A `Dog` label means the app selected the photo as a pug result; a `Cat` label means it
-left the photo out of the pug results.
+Now, if you've ever seen a close-up of a pug and a Persian cat, you might give the app a
+little credit. Both have big eyes, a round face, and a short muzzle. But you asked for dog
+photos. How well did the app do?
+
+Let's check all 100 photos. Each photo shows either your pug or your Persian cat. We made
+up the data for this exercise.
+
+You'll need a copy of the student workbook.
+
+**dog_cat_precision_recall.xlsx**
 
 ## Workbook
 
@@ -122,180 +125,210 @@ left the photo out of the pug results.
 
 #### At: E1
 
-| Count or measure | Student calculation |
-| --- | --- |
+| App result | Dog photos | Cat photos | Total |
+| --- | --- | --- | --- |
+| Selected | | | |
+| Skipped | | | |
+| Total | | | |
 
-- **Region E1:F13:** calculation
+- **Region E1:H4:** calculation
 
-#### At: H1
+#### At: E6
 
-| Measure | What question does it answer? |
-| --- | --- |
+| Measure | Percent | Denominator |
+| --- | --- | --- |
+| Precision | | Selected photos |
+| Recall (sensitivity) | | Dog photos |
+| Specificity | | Cat photos |
+| False positive rate (FPR) | | Cat photos |
+| False negative rate (FNR) | | Dog photos |
+| True positive rate (TPR) | | Dog photos |
+| True negative rate (TNR) | | Cat photos |
 
-- **Region H1:I5:** interpretation
+- **Region E6:G13:** calculation
 
-#### At: H8
+#### At: E15
 
-| Hypothesis-test analogy | Meaning |
-| --- | --- |
+| Check your work | Result | Expected |
+| --- | --- | --- |
+| Dog photos (TPR + FNR) | | 100% |
+| Cat photos (TNR + FPR) | | 100% |
 
-- **Region H8:I16:** interpretation
+- **Region E15:G17:** calculation
 
 ### Reflection Questions
 
-1. You want to find every photo of your dog. Which measure, recall/sensitivity or precision, best describes the feature that matters most? Explain using true positives and false negatives.
-2. You use the classifier to choose photos for a short human review. Which measure estimates how often a `Dog` label actually shows your dog? Explain.
-3. Describe one way a stricter classifier could improve specificity while making recall/sensitivity worse. What pattern of false positives and false negatives would change?
-4. Explain why the false-positive rate from this audit estimates a conditional classification rate but is not automatically the formal Type I error probability, &alpha;.
-5. The app selected 24 photos, and 6 of them showed your Persian cat. What question does 6 / 24 = 25% answer? Why is it not the false-positive rate?
+1. The app found your Persian cat and missed your pug. Which photo is the false positive, 19 or 25? Which is the false negative? Explain how you know.
+2. You want every picture of your pug, even if you have to sort through a few cat pictures. Would you use precision or recall to see how well the app did? Why?
+3. What happened to sensitivity and specificity when the app skipped two more photos? Use your new percentages and explain what happened to each pet.
+4. Suppose we searched for cats and used "This photo shows a dog" as our null hypothesis. If the app selected a dog photo, would that be a Type I or Type II error? Explain.
+5. Six photos of your cat appeared in the search results. A student calculates 6/24 = 25% and calls it the false positive rate. What question did the student actually answer? Which photos belong in the denominator for the false positive rate?
 
 ## Tutorial
 
-### Part: Classify photo-search results
+### Part: How well did the app do?
 
 - **Worksheet:** Dog and cat photos
 
-#### Step: Inspect the synthetic audit
+#### Step: Find the two mistakes
 
-Column B gives the app's label and column C gives the verified animal. Every photo falls in
-exactly one of these four outcomes:
+Open your copy of the workbook and click the **Dog and cat photos** tab. Column A gives
+the photo number. Column B tells you what the app decided. Column C tells you which pet
+is actually in the photo.
 
-| Classifier label | Verified animal | Outcome |
-| --- | --- | --- |
-| Dog | Dog | True positive (TP) |
-| Dog | Cat | False positive (FP) |
-| Cat | Dog | False negative (FN) |
-| Cat | Cat | True negative (TN) |
+We searched for dogs, so the dog is **positive** and the cat is **negative**. The app
+selected every photo it labeled `Dog` and skipped every photo it labeled `Cat`.
+**True** means the app got it right. **False** means it got it wrong.
 
-A positive outcome means that the app labels the photo `Dog`; a negative outcome means that it
-labels it `Cat`. In this audit, 20 of 100 photos truly show your pug, so the positive-class
-prevalence is 20 / 100, or 20%. Precision can change when prevalence changes because it begins
-with the app's `Dog` labels. Recall/sensitivity and specificity condition on the verified pug and
-Persian cat groups.
+Look at photos 19 and 25. Remember, row 1 has the column headings, so photo 19 is in
+row 20. Compare B20 with C20, then B26 with C26.
 
-#### Step: Count the four outcomes
+**Reflection 1:** The app found your Persian cat and missed your pug. Which photo is the false positive, 19 or 25? Which is the false negative? Explain how you know. Write your answer in the Reflection Questions tab.
 
-`COUNTIFS` counts a row only when both conditions are true. These formulas include rows 2 through
-201, so you can add audited photos without editing them.
+Type each answer in the cell marked **answer here** below its question. Then click **Dog and cat photos** to get back to your calculations.
 
-1. In cell E2, enter [True positives (TP)](label:E2).
-2. In cell F2, enter [`=COUNTIFS(B2:B201,"Dog",C2:C201,"Dog")`](enter:F2).
-3. In cell E3, enter [False positives (FP)](label:E3).
-4. In cell F3, enter [`=COUNTIFS(B2:B201,"Dog",C2:C201,"Cat")`](enter:F3).
-5. In cell E4, enter [False negatives (FN)](label:E4).
-6. In cell F4, enter [`=COUNTIFS(B2:B201,"Cat",C2:C201,"Dog")`](enter:F4).
-7. In cell E5, enter [True negatives (TN)](label:E5).
-8. In cell F5, enter [`=COUNTIFS(B2:B201,"Cat",C2:C201,"Cat")`](enter:F5).
+#### Step: Count the photos
 
-The counts should be TP = 18, FP = 6, FN = 2, and TN = 74.
+Let's count the dog photos the app found. We need `Dog` in column B **and** `Dog` in
+column C of the same row. That's what `COUNTIFS` does. The ranges go through row 201
+so you can add photos later. Blank rows won't match either pet.
 
-Arrange the same counts by the app's result and the verified animal:
+Fill in the **confusion matrix** in E1:H4. The rows tell you what the app did.
+The columns tell you which pet was in the photo. Start with the equals sign and press
+Enter after each formula.
 
-| App result | Actually your pug | Actually your Persian cat | Total |
+1. **True positives** are dog photos the app selected. Use [`=COUNTIFS(B2:B201,"Dog",C2:C201,"Dog")`](enter:F2).
+2. **False positives** are cat photos the app selected. Use [`=COUNTIFS(B2:B201,"Dog",C2:C201,"Cat")`](enter:G2).
+3. **False negatives** are dog photos the app skipped. Use [`=COUNTIFS(B2:B201,"Cat",C2:C201,"Dog")`](enter:F3).
+4. **True negatives** are cat photos the app skipped. Use [`=COUNTIFS(B2:B201,"Cat",C2:C201,"Cat")`](enter:G3).
+
+Now add up each row and column. Use the totals in your formulas so the percentages
+will change when you change the search results.
+
+1. How many photos did the app select? Use [`=F2+G2`](enter:H2).
+2. How many did it skip? Use [`=F3+G3`](enter:H3).
+3. How many dog photos are in the album? Use [`=F2+F3`](enter:F4).
+4. How many cat photos are in the album? Use [`=G2+G3`](enter:G4).
+5. How many photos did you check altogether? Use [`=H2+H3`](enter:H4).
+
+Show zero decimal places in F2:H4. Did you get 100 in H4? If the 6 and 2 are reversed,
+check which column you used for the app's answer in G2 and F3.
+
+| App result | Dog photos | Cat photos | Total |
 | --- | --- | --- | --- |
 | Selected | 18 true positives | 6 false positives | 24 |
 | Skipped | 2 false negatives | 74 true negatives | 76 |
 | Total | 20 | 80 | 100 |
 
-#### Step: Calculate precision, recall, and specificity
+#### Step: Why divide by 24 or 20?
 
-Precision and recall ask different questions about the same 18 true-positive pug photos. Precision
-begins with the app's `Dog` labels: "Of the selected photos, how many really show my pug?" Recall,
-also called sensitivity, begins with the verified pug photos: "Of the pug photos, how many did the
-app find?" Specificity begins with verified Persian cat photos: "Of the cat photos, how many did
-the app leave out of the pug results?"
+Let's ask two questions about the same 18 dog photos. Column G gives you the denominator.
 
-1. In cell E7, enter [Precision](label:E7).
-2. In cell F7, enter [`=F2/(F2+F3)`](enter:F7).
-3. In cell E8, enter [Recall (sensitivity)](label:E8).
-4. In cell F8, enter [`=F2/(F2+F4)`](enter:F8).
-5. In cell E9, enter [Specificity](label:E9).
-6. In cell F9, enter [`=F5/(F5+F3)`](enter:F9).
-7. Format F7:F9 as percentages with no more than one decimal place.
+1. **Precision.** Look across the Selected row. Of the 24 photos the app selected, what
+   fraction showed your dog? Use [`=F2/H2`](enter:F7).
+2. **Recall.** Look down the Dog photos column. Of the 20 dog photos in the album, what
+   fraction did the app find? Use [`=F2/F4`](enter:F8).
 
-The values are precision = 18 / (18 + 6) = 75%, recall/sensitivity = 18 / (18 + 2) = 90%, and
-specificity = 74 / (74 + 6) = 92.5%.
+Select F7:F13. Click the percent button (%) and show one decimal place.
 
-#### Step: Calculate the four conditional rates
+You should get **18/24 = 75% precision** and **18/20 = 90% recall**. In biostatistics,
+we also call recall **sensitivity** or the **true positive rate (TPR)**.
 
-TPR and FNR both condition on verified dog photos, so their denominator is TP + FN. TNR and FPR
-both condition on verified cat photos, so their denominator is TN + FP. Thus TPR + FNR = 1 and
-TNR + FPR = 1.
+**Reflection 2:** You want every picture of your pug, even if you have to sort through a few cat pictures. Would you use precision or recall to see how well the app did? Why? Write your answer in the Reflection Questions tab.
 
-1. In cell E10, enter [False-positive rate (FPR)](label:E10).
-2. In cell F10, enter [`=F3/(F3+F5)`](enter:F10).
-3. In cell E11, enter [False-negative rate (FNR)](label:E11).
-4. In cell F11, enter [`=F4/(F2+F4)`](enter:F11).
-5. In cell E12, enter [True-positive rate (TPR)](label:E12).
-6. In cell F12, enter [`=F2/(F2+F4)`](enter:F12).
-7. In cell E13, enter [True-negative rate (TNR)](label:E13).
-8. In cell F13, enter [`=F5/(F3+F5)`](enter:F13).
-9. Format F10:F13 as percentages with no more than one decimal place.
+#### Step: What happened to the cats?
 
-The values are FPR = 6 / 80 = 7.5%, FNR = 2 / 20 = 10%, TPR = 18 / 20 = 90%, and
-TNR = 74 / 80 = 92.5%. TPR is recall/sensitivity, and TNR is specificity; the different names
-make their conditional groups explicit.
+The app skipped 74 of the 80 cat photos and selected 6. Both fractions use 80 as the denominator.
 
-#### Step: Compare the metric questions
+1. **Specificity** is the fraction of cat photos the app skipped. Use [`=G3/G4`](enter:F9).
+2. **False positive rate (FPR)** is the fraction of cat photos the app selected. Use [`=G2/G4`](enter:F10).
+3. **False negative rate (FNR)** is the fraction of dog photos the app skipped. Use [`=F3/F4`](enter:F11).
 
-1. In cell H2, enter [Precision](label:H2).
-2. In cell I2, enter [Among `Dog` labels, how many truly show your dog?](enter:I2).
-3. In cell H3, enter [Recall (sensitivity)](label:H3).
-4. In cell I3, enter [Among true dog photos, how many receive a `Dog` label?](enter:I3).
-5. In cell H4, enter [Specificity](label:H4).
-6. In cell I4, enter [Among true cat photos, how many receive a `Cat` label?](enter:I4).
+##### Substep: Check the rates in pairs
 
-#### Step: Relate classification to Type I and Type II errors
+You already calculated the other two rates. Link each cell to the answer you have.
 
-This is a diagnostic classification exercise: the observed rates estimate how this classifier
-performed in this audit. A formal hypothesis test instead specifies a decision rule and studies
-long-run error probabilities. The following is an analogy, not a claim that this audit is a formal
-hypothesis test.
+1. **True positive rate (TPR)** is another name for sensitivity. Use [`=F8`](enter:F12).
+2. **True negative rate (TNR)** is another name for specificity. Use [`=F9`](enter:F13).
 
-Let H<sub>0</sub>, the **null hypothesis**, be "this photo shows your Persian cat." Let
-H<sub>a</sub>, the **alternative hypothesis**, be "this photo shows your pug." A `Dog` label acts
-like rejecting H<sub>0</sub>; a `Cat` label acts like failing to reject H<sub>0</sub>. A `Cat`
-label does not prove H<sub>0</sub>.
+Check your work. Each photo was either selected or skipped, so each pair adds up to 100%.
 
-A Type I error rejects a true null hypothesis. In this analogy, it is a false positive: the app
-selects a Persian cat as if it were your pug. A Type II error fails to reject a false null
-hypothesis. In this analogy, it is a false negative: the app misses a photo of your pug.
-Alpha is a chosen significance level, an upper bound or target for Type I error probability under
-H<sub>0</sub>, not necessarily the actual probability. Beta is the Type II error probability for a
-specified alternative hypothesis; it depends on the specified alternative and decision rule.
+1. Add the two rates for dogs. Use [`=F12+F11`](enter:F16).
+2. Add the two rates for cats. Use [`=F13+F10`](enter:F17).
 
-1. In cell H9, enter [Null hypothesis (H0)](label:H9).
-2. In cell I9, enter [This photo shows your Persian cat.](enter:I9).
-3. In cell H10, enter [Alternative hypothesis (Ha)](label:H10).
-4. In cell I10, enter [This photo shows your pug.](enter:I10).
-5. In cell H11, enter [Type I error analogy](label:H11).
-6. In cell I11, enter [A false positive: reject true H0 when the photo truly shows your Persian cat.](enter:I11).
-7. In cell H12, enter [Type II error analogy](label:H12).
-8. In cell I12, enter [A false negative: fail to reject false H0 when the photo truly shows your pug.](enter:I12).
-9. In cell H13, enter [Observed false-positive rate](label:H13).
-10. In cell I13, enter [FP / (FP + TN): this audit's estimate of P(Dog label | true Persian cat).](enter:I13).
-11. In cell H14, enter [Observed false-negative rate](label:H14).
-12. In cell I14, enter [FN / (TP + FN): this audit's estimate of P(Cat label | true pug).](enter:I14).
-13. In cell H15, enter [Formal alpha](label:H15).
-14. In cell I15, enter [A chosen significance level for Type I errors under H0.](enter:I15).
-15. In cell H16, enter [Formal beta](label:H16).
-16. In cell I16, enter [A Type II error probability for a specified alternative and decision rule.](enter:I16).
+Format F16:F17 as percentages. If either sum differs from 100%, check that both rates
+use the same denominator. Compare the individual rates with the table below, too.
 
-The observed FPR is not automatically &alpha;, and the observed FNR is not automatically &beta;.
-They are sample estimates of conditional classification rates, not formal error probabilities.
+| Which photos? | Selected | Skipped |
+| --- | --- | --- |
+| 20 dog photos | TPR = 18/20 = 90% | FNR = 2/20 = 10% |
+| 80 cat photos | FPR = 6/80 = 7.5% | TNR = 74/80 = 92.5% |
 
-#### Step: Test a stricter classifier
+#### Step: How does prevalence affect precision?
 
-For practice, change two `Dog` labels in column B to `Cat`, then recalculate the measures. If a
-changed row truly shows your dog, it changes from TP to FN. If it truly shows your cat, it changes
-from FP to TN.
+What fraction of the photos in your album show your dog? That's the **prevalence** of
+dog photos. We started with 20 dog photos out of 100, or 20%.
 
-**Reflection 1:** You want to find every photo of your dog. Which measure, recall/sensitivity or precision, best describes the feature that matters most? Explain using true positives and false negatives. Write your answer in the Reflection Questions tab.
+Suppose you take 80 more pictures of your cat. The app selects 6 of the new photos.
+Leave your spreadsheet alone for this one. Before you calculate anything, predict what
+will happen to precision. Will it go up, go down, or stay the same?
 
-**Reflection 2:** You use the classifier to choose photos for a short human review. Which measure estimates how often a `Dog` label actually shows your dog? Explain. Write your answer in the Reflection Questions tab.
+You still have 20 dog photos, but now you have 180 photos in all. Prevalence dropped
+to 20/180, or about 11.1%. The app still finds the same 18 dog photos. Now you have
+6 more cat photos in the results, so precision drops from **18/24 = 75%** to **18/30 = 60%**.
+Sensitivity stays at 18/20 = 90% and specificity stays at 148/160 = 92.5%.
 
-**Reflection 3:** Describe one way a stricter classifier could improve specificity while making recall/sensitivity worse. What pattern of false positives and false negatives would change? Write your answer in the Reflection Questions tab.
+#### Step: Make the app pickier
 
-**Reflection 4:** Explain why the false-positive rate from this audit estimates a conditional classification rate but is not automatically the formal Type I error probability, &alpha;. Write your answer in the Reflection Questions tab.
+Back to our original 100 photos. Suppose the app skips two more photos. One is your pug and one is your Persian cat.
+Before you change anything, predict what will happen to sensitivity and specificity.
 
-**Reflection 5:** The app selected 24 photos, and 6 of them showed your Persian cat. What question does 6 / 24 = 25% answer? Why is it not the false-positive rate? Write your answer in the Reflection Questions tab.
+1. In **Dog and cat photos**, change B19 and B20 (photos 18 and 19) from `Dog` to `Cat`. Leave column C alone.
+2. Check H4. You still have 100 photos. The app should now select 17 dog photos and 5 cat photos.
+3. Compare F8 and F9 with the original sensitivity of 90% and specificity of 92.5%.
+
+**Reflection 3:** What happened to sensitivity and specificity when the app skipped two more photos? Use your new percentages and explain what happened to each pet. Write your answer in the Reflection Questions tab.
+
+Change B19 and B20 back to `Dog`. Check that F2 and G2 are back to 18 and 6 before
+you go on.
+
+#### Step: Which error did the app make?
+
+Making the app pickier kept one more cat out of the results, but we lost a dog photo, too.
+How do those two kinds of mistakes relate to hypothesis testing? Let's go back to photos 19 and 25.
+
+- Our **null hypothesis**, H<sub>0</sub>, is "This photo shows a cat."
+- Our **alternative hypothesis**, H<sub>a</sub>, is "This photo shows a dog."
+
+Think of selecting a photo as rejecting the null hypothesis. Skipping it means we fail
+to reject the null hypothesis. Does skipping a photo prove it's a cat? Look at photo 25!
+
+A **Type I error** occurs when we reject a true null hypothesis. The app selected photo
+19, a picture of your cat. That's our false positive.
+
+A **Type II error** occurs when we fail to reject a false null hypothesis. The app skipped
+photo 25, a picture of your dog. That's our false negative.
+
+In a statistical test, we choose a significance level, &alpha;, before we run the test.
+It sets an upper limit on the probability of a Type I error. The probability of a Type II
+error, &beta;, depends on the test and the particular alternative we're considering.
+Here we counted mistakes in one album. Our 7.5% and 10% describe what happened in that album.
+
+**Reflection 4:** Suppose we searched for cats and used "This photo shows a dog" as our null hypothesis. If the app selected a dog photo, would that be a Type I or Type II error? Explain. Write your answer in the Reflection Questions tab.
+
+#### Step: Which photos did you count?
+
+We're searching for dogs again in the original album. Use this table to check your
+formulas. Start with the denominator. Which group of photos did you count?
+
+| Measure | Also called | Formula |
+| --- | --- | --- |
+| Precision | Positive predictive value (PPV) | TP / (TP + FP) |
+| Recall | Sensitivity, true positive rate (TPR) | TP / (TP + FN) |
+| Specificity | True negative rate (TNR) | TN / (TN + FP) |
+| False positive rate | FPR | FP / (FP + TN) |
+| False negative rate | FNR | FN / (FN + TP) |
+
+**Reflection 5:** Six photos of your cat appeared in the search results. A student calculates 6/24 = 25% and calls it the false positive rate. What question did the student actually answer? Which photos belong in the denominator for the false positive rate? Write your answer in the Reflection Questions tab.
+
+Save your copy with your calculations and all five answers.
