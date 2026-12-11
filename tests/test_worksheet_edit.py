@@ -120,7 +120,8 @@ def test_cli_accepts_write_after_the_edit_operation(tmp_path: pathlib.Path) -> N
 
 
 #============================================
-def test_cli_reports_invalid_column_as_one_line_author_error(tmp_path: pathlib.Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_cli_reports_invalid_column_as_one_line_author_error(
+	tmp_path: pathlib.Path, capsys: pytest.CaptureFixture[str]) -> None:
 	"""An invalid column is a usable command error instead of a Python traceback."""
 	path = write_lesson(tmp_path)
 	status = make_tutorial.main(["worksheet-edit", str(path), "--sheet", "Data",

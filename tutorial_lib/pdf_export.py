@@ -12,12 +12,19 @@ import pypdf.errors
 
 
 #============================================
-def export_pdf(source: pathlib.Path, destination: pathlib.Path) -> None:
-	"""Convert a staged DOCX without sharing the user's LibreOffice profile."""
+def find_libreoffice() -> str | None:
+	"""Return the command path for a supported LibreOffice installation."""
 	executable = shutil.which("libreoffice") or shutil.which("soffice")
 	macos_binary = pathlib.Path("/Applications/LibreOffice.app/Contents/MacOS/soffice")
 	if executable is None and macos_binary.is_file():
 		executable = str(macos_binary)
+	return executable
+
+
+#============================================
+def export_pdf(source: pathlib.Path, destination: pathlib.Path) -> None:
+	"""Convert a staged DOCX without sharing the user's LibreOffice profile."""
+	executable = find_libreoffice()
 	if executable is None:
 		raise RuntimeError("PDF export requires LibreOffice Writer; install LibreOffice.")
 	with tempfile.TemporaryDirectory(prefix="tutorial-writer-") as temporary:

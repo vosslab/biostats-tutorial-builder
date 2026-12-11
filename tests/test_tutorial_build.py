@@ -120,7 +120,7 @@ def test_successful_converter_with_unreadable_pdf_preserves_bundle(
 	"""A converter's zero exit and PDF signature must not publish a corrupt bundle."""
 	document = make_document(tmp_path)
 	monkeypatch.setattr(tutorial_lib.build.tutorial_lib.docx_renderer, "write_document", write_docx)
-	monkeypatch.setattr(tutorial_lib.pdf_export.shutil, "which", lambda name: "/mock/soffice")
+	monkeypatch.setattr(tutorial_lib.pdf_export, "find_libreoffice", lambda: "/mock/soffice")
 	writer = pypdf.PdfWriter()
 	writer.add_blank_page(width=100, height=100)
 	buffer = io.BytesIO()

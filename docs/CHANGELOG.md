@@ -6,7 +6,10 @@
 
 - Add a synthetic dog-versus-cat photo-search tutorial on classification outcomes and rates, precision,
   recall, sensitivity, specificity, and Type I and Type II errors.
+- Revise the example to use a 100-photo pug-and-Persian-cat audit and clarify each error rate.
+- Show the audit counts in a two-by-two table with row and column totals.
 - Replace defusedxml with lxml for Office package XML parsing and serialization.
+- Isolate the LibreOffice test mock from pypdf and correct two test source-line length violations.
 
 ### Fixes and Maintenance
 

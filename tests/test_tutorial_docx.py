@@ -398,8 +398,12 @@ def test_contextual_reflection_prompt_uses_native_paragraph_callout(
 	output = docx.Document()
 	tutorial_lib.docx_styles.configure(output)
 	tutorial_lib.docx_renderer.render_tokens(output, document)
+	expected_prompt = (
+		f"Reflection {identifier}: Explain the result. "
+		"Write your answer in the Reflection Questions tab."
+	)
 	prompt = next(paragraph for paragraph in output.paragraphs
-		if paragraph.text == f"Reflection {identifier}: Explain the result. Write your answer in the Reflection Questions tab.")
+		if paragraph.text == expected_prompt)
 	properties = prompt._p.find("w:pPr", NAMESPACES)
 	assert properties.find("w:shd", NAMESPACES).get(docx.oxml.ns.qn("w:fill")) == "F3F7FC"
 	assert properties.find("w:pBdr", NAMESPACES) is not None
