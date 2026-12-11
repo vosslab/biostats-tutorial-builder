@@ -11,7 +11,7 @@ import markdown_it
 import pytest
 import PIL.Image
 import PIL.features
-import defusedxml.ElementTree
+import lxml.etree
 import docx
 
 import tutorial_lib.model
@@ -438,9 +438,9 @@ def test_editable_formula_links_and_independent_lists(tmp_path: pathlib.Path) ->
 	output = tmp_path / "native.docx"
 	tutorial_lib.docx_renderer.write_document(document, output)
 	with zipfile.ZipFile(output) as archive:
-		document_xml = defusedxml.ElementTree.fromstring(archive.read("word/document.xml"))
-		numbering = defusedxml.ElementTree.fromstring(archive.read("word/numbering.xml"))
-		footer_xml = defusedxml.ElementTree.fromstring(archive.read("word/footer1.xml"))
+		document_xml = lxml.etree.fromstring(archive.read("word/document.xml"))
+		numbering = lxml.etree.fromstring(archive.read("word/numbering.xml"))
+		footer_xml = lxml.etree.fromstring(archive.read("word/footer1.xml"))
 		relations = archive.read("word/_rels/document.xml.rels").decode("utf-8")
 	texts = [node.text for node in document_xml.findall(".//w:t", NAMESPACES)]
 	assert texts.count(formula) == 2
@@ -557,7 +557,7 @@ def test_result_labels_stay_with_adjacent_entries(tmp_path: pathlib.Path) -> Non
 	output = tmp_path / "results.docx"
 	tutorial_lib.docx_renderer.write_document(document, output)
 	with zipfile.ZipFile(output) as archive:
-		document_xml = defusedxml.ElementTree.fromstring(archive.read("word/document.xml"))
+		document_xml = lxml.etree.fromstring(archive.read("word/document.xml"))
 	kept = [
 		"".join(node.text or "" for node in paragraph.findall(".//w:t", NAMESPACES))
 		for paragraph in document_xml.findall(".//w:body/w:p", NAMESPACES)
@@ -599,7 +599,7 @@ def test_semantic_adjacent_label_stays_with_direct_or_nested_entry(tmp_path: pat
 		path = tmp_path / (name + ".docx")
 		tutorial_lib.docx_renderer.write_document(document, path)
 		with zipfile.ZipFile(path) as archive:
-			xml = defusedxml.ElementTree.fromstring(archive.read("word/document.xml"))
+			xml = lxml.etree.fromstring(archive.read("word/document.xml"))
 		paragraphs = {
 			"".join(node.text or "" for node in item.findall(".//w:t", NAMESPACES)): item
 			for item in xml.findall(".//w:body/w:p", NAMESPACES)
@@ -748,7 +748,7 @@ def test_native_tables_images_and_menu_segments(tmp_path: pathlib.Path) -> None:
 	assert reopened.inline_shapes[0].height == docx.shared.Inches(
 		tutorial_lib.docx_styles.FIGURE_MAX_HEIGHT_INCHES)
 	with zipfile.ZipFile(output) as archive:
-		document_xml = defusedxml.ElementTree.fromstring(archive.read("word/document.xml"))
+		document_xml = lxml.etree.fromstring(archive.read("word/document.xml"))
 		relations = archive.read("word/_rels/document.xml.rels").decode("utf-8")
 		assert any(name.startswith("word/media/") for name in archive.namelist())
 		linked_extent = document_xml.find(".//w:hyperlink//wp:extent", dict(NAMESPACES,

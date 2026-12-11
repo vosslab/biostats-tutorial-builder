@@ -19,12 +19,12 @@ import PIL.Image
 import PIL.ImageChops
 import openpyxl.worksheet.page
 import openpyxl.worksheet.properties
-import defusedxml.ElementTree
 
 # Local modules
 import tutorial_lib.compiler
 import tutorial_lib.formula_io
 import sheets_validation_lib
+import tutorial_lib.xml_io
 
 
 #============================================
@@ -54,7 +54,7 @@ def pdf_layout(pdf: pathlib.Path) -> list[dict]:
 	# ASVS 1.2.5: use argument arrays, never interpolate paths into a shell command.
 	process = subprocess.run(["pdftotext", "-bbox-layout", str(pdf), "-"],
 		check=True, capture_output=True, text=True)
-	root = defusedxml.ElementTree.fromstring(process.stdout)
+	root = tutorial_lib.xml_io.parse_xml(process.stdout)
 	pages = []
 	for page in root.findall(".//{*}page"):
 		lines = []

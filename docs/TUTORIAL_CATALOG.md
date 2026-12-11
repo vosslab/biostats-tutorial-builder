@@ -1,6 +1,6 @@
 # Tutorial collection
 
-These 12 editable Markdown sources combine student instructions and starting workbook data.
+These 13 editable Markdown sources combine student instructions and starting workbook data.
 Build one source from the repository root:
 
 ```bash
@@ -62,6 +62,12 @@ source source_me.sh && python3 make_tutorial.py build \
 It repairs a contaminated legacy lesson with a Bradford calibration, interpolation, dilution
 correction, and recovered total protein estimates. It does not represent recovered experimental
 measurements or establish PETase-specific protein abundance or enzyme activity.
+
+## Dog and cat photos
+
+[dog_cat_precision_recall.md](../tutorial_data/dog_cat/dog_cat_precision_recall.md)
+uses synthetic photo-search data to teach classification outcomes and rates, precision,
+recall (sensitivity), specificity, and Type I and Type II errors.
 
 ## Validation evidence
 

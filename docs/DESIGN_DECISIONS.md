@@ -7,6 +7,17 @@ the reasoning a later reader needs. Guidance Neil Voss states belongs in
 `docs/active_plans/decisions/`. [PROPAGATED HEADER - ENTRIES BELOW ARE YOURS]
 <!-- VENDORED HEADER: END -->
 
+### Office package XML parsing
+
+**Decision.** Parse Office package XML with lxml through a shared parser that rejects DTDs and
+disables entity resolution, DTD loading, and network access.
+
+**Why.** The project uses lxml for XML while retaining protections for imported package data.
+
+**Consequence.** Package readers and serializers use the shared XML helper.
+
+**Owner.** [xml_io.py](../tutorial_lib/xml_io.py).
+
 ### Shared standalone figure layout
 
 **Decision.** Render standalone and line-break-separated tutorial images as centered DOCX figures

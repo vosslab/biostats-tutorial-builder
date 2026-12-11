@@ -15,9 +15,9 @@ import docx.oxml
 import docx.oxml.ns
 import docx.shared
 import docx.opc.constants
-import defusedxml.ElementTree
 
 import tutorial_lib.docx_styles
+import tutorial_lib.xml_io
 
 
 MATH_NAMESPACES = {"m": "http://schemas.openxmlformats.org/officeDocument/2006/math"}
@@ -42,11 +42,11 @@ def add_math(paragraph: object, source: str) -> None:
 		if result.returncode:
 			raise ValueError("Pandoc could not render TeX mathematics: " + result.stderr.decode().strip())
 		with zipfile.ZipFile(output) as package:
-			root = defusedxml.ElementTree.fromstring(package.read("word/document.xml"))
+			root = tutorial_lib.xml_io.parse_xml(package.read("word/document.xml"))
 	math = root.find(".//m:oMath", MATH_NAMESPACES)
 	if math is None:
 		raise ValueError("Pandoc produced no editable Office Math object")
-	paragraph._p.append(docx.oxml.parse_xml(defusedxml.ElementTree.tostring(math)))
+	paragraph._p.append(docx.oxml.parse_xml(tutorial_lib.xml_io.serialize_xml(math)))
 
 
 #============================================

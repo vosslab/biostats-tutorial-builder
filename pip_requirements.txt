@@ -4,4 +4,4 @@ python-docx
 openpyxl
 pypdf
 Pillow
-defusedxml  # hardened XML parsing for imported and generated Office packages
+lxml  # XML parsing for imported and generated Office packages

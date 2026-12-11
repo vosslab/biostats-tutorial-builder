@@ -11,7 +11,6 @@ import dataclasses
 import collections.abc
 
 # PIP modules
-import defusedxml.ElementTree
 
 # Local modules
 import tutorial_lib.model
@@ -19,6 +18,7 @@ import tutorial_lib.workbook
 import tutorial_lib.pdf_export
 import tutorial_lib.docx_renderer
 import tutorial_lib.reflections
+import tutorial_lib.xml_io
 
 
 OWNER = "markdown-to-tutorial"
@@ -52,11 +52,11 @@ def verify_docx(path: pathlib.Path) -> None:
 	with zipfile.ZipFile(path) as package:
 		if package.testzip() is not None:
 			raise ValueError("Generated DOCX contains a corrupt ZIP member.")
-		defusedxml.ElementTree.fromstring(package.read("word/document.xml"))
-		defusedxml.ElementTree.fromstring(package.read("[Content_Types].xml"))
+		tutorial_lib.xml_io.parse_xml(package.read("word/document.xml"))
+		tutorial_lib.xml_io.parse_xml(package.read("[Content_Types].xml"))
 		for name in package.namelist():
 			if name.endswith(".rels"):
-				defusedxml.ElementTree.fromstring(package.read(name))
+				tutorial_lib.xml_io.parse_xml(package.read(name))
 
 
 #============================================

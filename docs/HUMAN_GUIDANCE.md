@@ -8,6 +8,11 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 [PROPAGATED HEADER - ENTRIES BELOW ARE YOURS]
 <!-- VENDORED HEADER: END -->
 
+- I use lxml, not defusedxml.
+- Use the classic dog-versus-cat image problem for the classification tutorial: search photos for
+  my dog while excluding my cat.
+- Use a pug and a Persian cat and a 100-photo audit: 18 true positives, 6 false positives,
+  2 false negatives, and 74 true negatives. Contrast 6/24 with the false-positive rate 6/80.
 - I renamed the repository to `biostats-tutorial-builder`; update the README to match.
 - Make durable changes in starter-repo-template; consumer copies are vendored.
 - A temporary, easily removable wrapper is acceptable for the Graphify crash.

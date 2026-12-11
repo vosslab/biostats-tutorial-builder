@@ -1,5 +1,16 @@
 # Changelog
 
+## 2026-12-11
+
+### Tutorial collection
+
+- Add a synthetic dog-versus-cat photo-search tutorial on classification outcomes and rates, precision,
+  recall, sensitivity, specificity, and Type I and Type II errors.
+- Replace defusedxml with lxml for Office package XML parsing and serialization.
+
+### Fixes and Maintenance
+
+- Synchronized shared style guides, tests, and repository support files from the starter template.
 ## 2026-11-11
 
 ### Behavior or Interface Changes

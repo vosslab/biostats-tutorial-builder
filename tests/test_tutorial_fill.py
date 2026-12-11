@@ -4,7 +4,7 @@ import pathlib
 import zipfile
 
 import openpyxl
-import defusedxml.ElementTree
+import lxml.etree
 
 import sheets_validation_lib
 import tutorial_lib.compiler
@@ -45,7 +45,7 @@ def test_fill_translation_replay_and_blank_concise_outputs(tmp_path: pathlib.Pat
 	docx_path = tmp_path / "student.docx"
 	tutorial_lib.docx_renderer.write_document(document, docx_path)
 	with zipfile.ZipFile(docx_path) as archive:
-		root = defusedxml.ElementTree.fromstring(archive.read("word/document.xml"))
+		root = lxml.etree.fromstring(archive.read("word/document.xml"))
 	texts = "".join(root.itertext())
 	assert texts.count("Fill E2:F4:") == 1
 	assert "Enter E3:" not in texts and "Enter F4:" not in texts

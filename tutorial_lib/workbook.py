@@ -9,7 +9,6 @@ import textwrap
 import zipfile
 
 # PIP modules
-import defusedxml.ElementTree
 import openpyxl
 import openpyxl.styles
 import openpyxl.formula.tokenizer
@@ -18,6 +17,7 @@ import openpyxl.workbook.properties
 # Local modules
 import tutorial_lib.model
 import tutorial_lib.formula_io
+import tutorial_lib.xml_io
 
 
 MAIN_NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -46,7 +46,7 @@ def _xml_cells(path: pathlib.Path) -> dict[str, dict[str, tuple[str, bool]]]:
 		for name in archive.namelist():
 			if not name.startswith("xl/worksheets/sheet") or not name.endswith(".xml"):
 				continue
-			root = defusedxml.ElementTree.fromstring(archive.read(name))
+			root = tutorial_lib.xml_io.parse_xml(archive.read(name))
 			cells = {}
 			for cell in root.iter(f"{MAIN_NS}c"):
 				kind = cell.attrib.get("t", "n")
@@ -59,8 +59,8 @@ def _xml_cells(path: pathlib.Path) -> dict[str, dict[str, tuple[str, bool]]]:
 def _sheet_parts(path: pathlib.Path) -> list[str]:
 	"""Resolve worksheet parts in workbook order rather than guessing sheet IDs."""
 	with zipfile.ZipFile(path) as archive:
-		root = defusedxml.ElementTree.fromstring(archive.read("xl/workbook.xml"))
-		rels = defusedxml.ElementTree.fromstring(archive.read("xl/_rels/workbook.xml.rels"))
+		root = tutorial_lib.xml_io.parse_xml(archive.read("xl/workbook.xml"))
+		rels = tutorial_lib.xml_io.parse_xml(archive.read("xl/_rels/workbook.xml.rels"))
 		mapping = {item.attrib["Id"]: item.attrib["Target"] for item in rels}
 		parts = []
 		for sheet in root.find(f"{MAIN_NS}sheets"):
@@ -446,14 +446,14 @@ def _preserve_numbers(document: tutorial_lib.model.Document, path: pathlib.Path)
 		members = [(item, archive.read(item.filename)) for item in archive.infolist()]
 	updated = {}
 	for sheet, part in zip(document.worksheets, parts, strict=True):
-		root = defusedxml.ElementTree.fromstring(dict(
+		root = tutorial_lib.xml_io.parse_xml(dict(
 			(item.filename, content) for item, content in members)[part])
 		for cell in root.iter(f"{MAIN_NS}c"):
 			row, column = openpyxl.utils.cell.coordinate_to_tuple(cell.attrib["r"])
 			seed = sheet.cells.get((row, column))
 			if seed is not None and seed.scalar.kind == "number":
 				cell.find(f"{MAIN_NS}v").text = repr(seed.scalar.value)
-		updated[part] = defusedxml.ElementTree.tostring(root, encoding="utf-8")
+		updated[part] = tutorial_lib.xml_io.serialize_xml(root)
 	with zipfile.ZipFile(path, "w", compression=zipfile.ZIP_DEFLATED) as archive:
 		for item, content in members:
 			archive.writestr(item, updated.get(item.filename, content))
@@ -497,12 +497,12 @@ def _inventory(path: pathlib.Path) -> None:
 				issues.append(f"unsupported package content: {name}")
 			if name.startswith("xl/drawings/") and name.endswith(".xml"):
 				# Excel emits empty drawing containers; these contain no lost content.
-				if len(defusedxml.ElementTree.fromstring(archive.read(name))):
+				if len(tutorial_lib.xml_io.parse_xml(archive.read(name))):
 					issues.append(f"unsupported drawing content: {name}")
 			if name == "xl/workbook.xml" or name.startswith("xl/worksheets/sheet"):
 				if not name.endswith(".xml"):
 					continue
-				root = defusedxml.ElementTree.fromstring(archive.read(name))
+				root = tutorial_lib.xml_io.parse_xml(archive.read(name))
 				for item in root.iter():
 					tag = item.tag.rsplit("}", 1)[-1]
 					if tag in blocked_tags:
@@ -523,7 +523,7 @@ def _inventory(path: pathlib.Path) -> None:
 						issues.append(f"{name}!{item.attrib['r']}: error or date cell")
 			if name == "xl/sharedStrings.xml" or name.startswith("xl/worksheets/sheet"):
 				if name.endswith(".xml"):
-					root = defusedxml.ElementTree.fromstring(archive.read(name))
+					root = tutorial_lib.xml_io.parse_xml(archive.read(name))
 					if any(True for item in root.iter(f"{MAIN_NS}r")):
 						issues.append(f"{name}: rich text")
 	if issues:
