@@ -8,6 +8,15 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 [PROPAGATED HEADER - ENTRIES BELOW ARE YOURS]
 <!-- VENDORED HEADER: END -->
 
+- Convert my 2026 student group tutorials from `LOCAL_ONLY` into proper tutorials using this
+  repository. Give each tutorial the level of polish it needs.
+- Use most of the student tutorial artwork. It adds flavor and creativity that the tutorials
+  usually lack.
+- Keep the design simple. The student data can change. Prefer CSV for large datasets that
+  need their own file. Add code and tests only for concrete needs.
+- I want students to recognize their own tutorials. Generate simulated observations from
+  target values when the individual records can change.
+
 - I use lxml, not defusedxml.
 - Use the classic dog-versus-cat image problem for the classification tutorial: search photos for
   my dog while excluding my cat.

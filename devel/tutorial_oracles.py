@@ -1,16 +1,20 @@
 """Independent statistical models for the migrated teaching datasets.
 
 Cell locations are explicit teaching contracts, never inferred from formula text.
-Only seed numbers and numeric parameter assignments enter the calculations.
+Only seed values and literal parameter assignments enter the calculations.
 """
 
+# Standard library
 import math
-import dataclasses
 import pathlib
+import collections
+import dataclasses
 
+# Third party
 import numpy
 import scipy.stats
 
+# Local modules
 import tutorial_lib.model
 import tutorial_lib.references
 
@@ -314,6 +318,113 @@ def petase(document: tutorial_lib.model.Document) -> dict:
 
 
 #============================================
+def dog_cat(document: tutorial_lib.model.Document) -> dict:
+	"""Count complete photo labels and calculate rates from the four outcomes."""
+	sheet = analysis_sheet(document)
+	region = next(item.reference for item in sheet.role_regions if item.role == "source")
+	pairs = collections.Counter()
+	for row in range(region.start_row + 1, region.end_row + 1):
+		prediction = sheet.cells.get((row, 2))
+		actual = sheet.cells.get((row, 3))
+		if prediction is not None and actual is not None:
+			pairs[prediction.scalar.value, actual.scalar.value] += 1
+	tp, fp, fn, tn = [pairs[pair] for pair in
+		(("Dog", "Dog"), ("Dog", "Cat"), ("Cat", "Dog"), ("Cat", "Cat"))]
+	selected, skipped = tp + fp, fn + tn
+	dogs, cats = tp + fn, fp + tn
+	sensitivity, specificity = tp / dogs, tn / cats
+	result = {"F2": tp, "G2": fp, "F3": fn, "G3": tn, "H2": selected, "H3": skipped,
+		"F4": dogs, "G4": cats, "H4": dogs + cats, "F7": tp / selected, "F8": sensitivity,
+		"F9": specificity, "F10": fp / cats, "F11": fn / dogs, "F12": sensitivity,
+		"F13": specificity, "F16": 1.0, "F17": 1.0}
+	return result
+
+
+#============================================
+def bacteria_battle(document: tutorial_lib.model.Document) -> dict:
+	"""Compare the two colony counts independently of either chart's scale."""
+	sheet = analysis_sheet(document)
+	cool, warm = (float(sheet.cells[row, 2].scalar.value) for row in (2, 3))
+	difference = warm - cool
+	result = {"E2": difference, "E3": 100 * difference / cool}
+	return result
+
+
+#============================================
+def brain_rot(document: tutorial_lib.model.Document) -> dict:
+	"""Compute Cohen's d for independent groups using within-group residuals."""
+	sheet = analysis_sheet(document)
+	early, late = [observations(sheet, column) for column in (2, 3)]
+	early_mean, late_mean = float(early.mean()), float(late.mean())
+	difference = early_mean - late_mean
+	residuals = numpy.concatenate((early - early_mean, late - late_mean))
+	pooled_sd = math.sqrt(float(residuals @ residuals) / (len(residuals) - 2))
+	result = {"F2": len(early), "G2": len(late), "F3": early_mean, "G3": late_mean,
+		"F4": float(early.std(ddof=1)), "G4": float(late.std(ddof=1)),
+		"F7": difference, "F8": pooled_sd, "F9": difference / pooled_sd}
+	return result
+
+
+#============================================
+def glowing_patient(document: tutorial_lib.model.Document) -> dict:
+	"""Compare observed category counts with fixed expected proportions."""
+	sheet = analysis_sheet(document)
+	rows = range(2, 7)
+	proportions = numpy.array([sheet.cells[row, 2].scalar.value for row in rows], dtype=float)
+	observed = numpy.array([sheet.cells[row, 4].scalar.value for row in rows], dtype=float)
+	expected = proportions * observed.sum()
+	contributions = numpy.square(observed - expected) / expected
+	test = scipy.stats.chisquare(observed, expected)
+	result = {"B7": float(proportions.sum()), "D7": float(observed.sum()),
+		"E10": float(test.statistic), "E11": len(rows) - 1, "E12": float(test.pvalue)}
+	for row, expectation, contribution in zip(rows, expected, contributions):
+		result.update({f"C{row}": float(expectation), f"E{row}": float(contribution)})
+	return result
+
+
+#============================================
+def rapid_test(document: tutorial_lib.model.Document) -> dict:
+	"""Derive diagnostic performance and apply Bayes' rule for new prevalences."""
+	data = next(sheet for sheet in document.worksheets if sheet.name == "Data")
+	region = next(item.reference for item in data.role_regions if item.role == "source")
+	pairs = []
+	for row in range(region.start_row + 1, region.end_row + 1):
+		cells = [data.cells.get((row, column)) for column in (2, 3, 4)]
+		if any(cell is None or cell.scalar.kind == "blank" for cell in cells):
+			continue
+		label, present, absent = (cell.scalar.value for cell in cells if cell is not None)
+		if label not in {"Positive", "Negative"} or (present, absent) not in {(1, 0), (0, 1)}:
+			raise ValueError(f"Invalid rapid-test record on row {row}")
+		pairs.append((label == "Positive", present))
+	counts = collections.Counter(pairs)
+	tp, fp = counts[True, 1], counts[True, 0]
+	fn, tn = counts[False, 1], counts[False, 0]
+	positive, negative = tp + fp, fn + tn
+	infection, no_infection = tp + fn, fp + tn
+	total = infection + no_infection
+	sensitivity, specificity = tp / infection, tn / no_infection
+	result = {"B2": tp, "C2": fp, "B3": fn, "C3": tn,
+		"D2": positive, "D3": negative, "B4": infection, "C4": no_infection, "D4": total,
+		"B7": tp / positive, "B8": tn / negative, "B9": sensitivity, "B10": specificity,
+		"B11": infection / total, "B12": (tp + tn) / total}
+	practice = next(sheet for sheet in document.worksheets if sheet.name == "Practice")
+	for row in range(15, 18):
+		prevalence = float(practice.cells[row, 2].scalar.value)
+		test_positive = sensitivity * prevalence + (1 - specificity) * (1 - prevalence)
+		ppv = sensitivity * prevalence / test_positive
+		npv = specificity * (1 - prevalence) / (1 - test_positive)
+		result.update({f"C{row}": ppv, f"D{row}": npv})
+	positive_indicator, infection_status = numpy.array(pairs, dtype=float).T
+	fit = regression(infection_status, positive_indicator, 1)
+	intercept, slope = map(float, fit["beta"])
+	result.update(G3=float(positive_indicator.mean()), G4=float(numpy.median(positive_indicator)),
+		G5=float(positive_indicator.std(ddof=1)), G6=slope, G7=intercept, G8=intercept + slope,
+		G9=float(fit["se"][1]), G10=fit["df"])
+	qualified = {f"{practice.name}!{address}": value for address, value in result.items()}
+	return qualified
+
+
+#============================================
 def calculate(document: tutorial_lib.model.Document) -> tuple[dict, dict]:
 	"""Dispatch explicit curriculum models; unknown lessons fail instead of being skipped."""
 	name = document.path.name
@@ -322,6 +433,16 @@ def calculate(document: tutorial_lib.model.Document) -> tuple[dict, dict]:
 		common, scenarios = two_sample(document)
 	elif name.startswith("caffeine_"):
 		common = caffeine(document)
+	elif name == "dog_cat_precision_recall.md":
+		common = dog_cat(document)
+	elif name == "bacteria_battle.md":
+		common = bacteria_battle(document)
+	elif name == "brain_rot.md":
+		common = brain_rot(document)
+	elif name == "glowing_patient.md":
+		common = glowing_patient(document)
+	elif name == "rapid_test.md":
+		common = rapid_test(document)
 	elif name == "petase_1_linear_regression.md":
 		common = petase(document)
 	elif name == "microbes_4_f_test.md":

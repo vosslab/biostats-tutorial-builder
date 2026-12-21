@@ -7,6 +7,25 @@ the reasoning a later reader needs. Guidance Neil Voss states belongs in
 `docs/active_plans/decisions/`. [PROPAGATED HEADER - ENTRIES BELOW ARE YOURS]
 <!-- VENDORED HEADER: END -->
 
+### Student group tutorial adaptation
+
+**Decision.** Use one main Markdown source per group lesson to generate its student workbook
+and handout. Keep the student-created scenarios, illustrations, and activities. Credit the
+groups collectively and correct documented inconsistencies and learner obstacles in the source.
+
+**Why.** The source defines the workbook, instructions, and reflections while allowing
+the amount of editorial work to follow each group's lesson needs.
+
+**Consequence.** Pair cartoons with the tasks they illustrate. For animated questions, use a
+still frame with the choices unanswered so the same prompt works in print and on screen.
+For Rapid Test, generate numbered patients from four outcome counts. A fixed shuffle keeps
+patient lookups reproducible while preserving the group's diagnostic rates.
+Students receive a fresh workbook with destinations for their work and responses.
+Course exports, grading records, and generated bundles stay local. Independent calculation review
+uses disposable workbooks so the lesson datasets remain stable.
+
+**Owner.** [TUTORIAL_CATALOG.md](TUTORIAL_CATALOG.md) and [LOCAL_VALIDATION.md](LOCAL_VALIDATION.md).
+
 ### Office package XML parsing
 
 **Decision.** Parse Office package XML with lxml through a shared parser that rejects DTDs and

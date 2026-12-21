@@ -54,6 +54,7 @@ class TableRegion:
 	end_row: int
 	end_column: int
 	span: SourceSpan
+	repeated: bool = False
 
 
 @dataclasses.dataclass(frozen=True)

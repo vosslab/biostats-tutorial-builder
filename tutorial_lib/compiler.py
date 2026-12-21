@@ -4,6 +4,7 @@ import re
 import json
 import math
 import pathlib
+import random
 import urllib.parse
 import tutorial_lib.model as model
 import tutorial_lib.parser
@@ -98,14 +99,24 @@ def _table(document: model.Document, index: int, sheet: model.Worksheet,
 		diagnostic(document, "ragged-table", location, "Table rows have different cell counts",
 			"Give every authored row the same number of cells")
 		return
+	# Expand frequency counts into numbered observations, retaining source row locations.
+	repeat = rows[0][0].startswith("Repeat: ")
 	end_row = address.start_row + len(rows) - 1
+	if repeat:
+		label = rows[0][0].removeprefix("Repeat: ").strip()
+		if not all(re.fullmatch(r"[0-9]{1,7}", row[0]) for row in rows[1:]):
+			diagnostic(document, "repeat-count", location, "Invalid row count",
+				"Use nonnegative whole numbers in the Repeat column")
+			return
+		counts = [int(row[0]) for row in rows[1:]]
+		end_row = address.start_row + sum(counts)
 	end_column = address.start_column + width - 1
 	if end_row > 1048576 or end_column > 16384:
 		diagnostic(document, "table-bounds", location, "Table exceeds XLSX coordinates",
 			"Move or shorten the table")
 		return
 	region = model.TableRegion(address.start_row, address.start_column, end_row, end_column,
-		location)
+		location, repeated=repeat)
 	for previous in sheet.regions:
 		row = max(previous.start_row, region.start_row)
 		column = max(previous.start_column, region.start_column)
@@ -115,8 +126,15 @@ def _table(document: model.Document, index: int, sheet: model.Worksheet,
 				address=f"{references.column_letters(column)}{row}", related=previous.span)
 			return
 	sheet.regions.append(region)
-	for row_offset, row in enumerate(rows):
-		physical = token.map[0] + row_offset + (1 if row_offset == 0 else 2)
+	order = range(1, len(rows))
+	if repeat:
+		order = [index for index, count in enumerate(counts, 1) for _ in range(count)]
+		random.Random(2026).shuffle(order)
+	for row_offset, source_row in enumerate([0, *order]):
+		row = rows[source_row]
+		if repeat:
+			row = [f"{label} {row_offset:04d}" if row_offset else label, *row[1:]]
+		physical = token.map[0] + source_row + (1 if source_row == 0 else 2)
 		cell_span = model.SourceSpan(str(document.path), physical, physical)
 		for column_offset, raw in enumerate(row):
 			try:

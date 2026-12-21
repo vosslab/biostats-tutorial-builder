@@ -30,10 +30,15 @@ def expectations(values: dict, sheet: str) -> dict:
 	result = {}
 	for cell, value in values.items():
 		address = cell if "!" in cell else sheet + "!" + cell
-		if isinstance(value, (int, float)) and not math.isfinite(value):
-			raise ValueError(f"Nonfinite oracle at {address}")
+		relative_tolerance, absolute_tolerance = 1e-7, 1e-10
+		if isinstance(value, (int, float)):
+			if not math.isfinite(value):
+				raise ValueError(f"Nonfinite oracle at {address}")
+			if value != 0:
+				# A small p-value must remain distinguishable from zero.
+				absolute_tolerance = min(absolute_tolerance, relative_tolerance * abs(value))
 		result[address] = {"value": value,
-			"relative_tolerance": 1e-7, "absolute_tolerance": 1e-10}
+			"relative_tolerance": relative_tolerance, "absolute_tolerance": absolute_tolerance}
 	return result
 
 
@@ -131,7 +136,7 @@ def main() -> int:
 		"formula_checks": sum(d["formula_checks"] for d in details),
 		"shared_releases": shared_releases,
 		"synthetic_direction_checks": checks, "tutorials": details,
-		"method": "SciPy probability/test APIs and NumPy SVD/QR models from compiled numeric seeds; "
+		"method": "Independent statistical models over compiled seeds and literal parameters; "
 			"authored formula strings never enter numerical calculations"}
 	args.output.mkdir(parents=True, exist_ok=True)
 	for name, value in (("tutorial_expectations.json", payload), ("independent_oracles.json", report)):

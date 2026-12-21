@@ -1,5 +1,36 @@
 # Changelog
 
+## 2026-12-21
+
+### Additions and New Features
+
+- Convert the four 2026 student group lessons to editable tutorial sources with student workbooks.
+  They teach chart scaling, Cohen's d, chi-square goodness of fit, and diagnostic predictive values.
+- Add the group lessons to the collection and document how the student drafts were adapted.
+- Generate 1,000 simulated patients from four Rapid Test outcome counts at build time.
+  Restore the students' scatter plot activity and Alex's case.
+
+### Fixes and Maintenance
+
+- Restore all six Brain-Rot cartoons, including the unanswered frame of the animated checkpoint.
+  The imagined Senate victory invites students to question what their evidence supports.
+- Convert the 2026 student tutorial illustrations to WebP at quality 90, preserving
+  their pixel dimensions and updating the lesson references.
+- Compare zero-based and truncated axes using the same two colony counts and specify the baseline
+  for the percent increase.
+- Clarify the progression from sample summaries to pooled standard deviation and signed Cohen's d.
+- Add a numerical checkpoint for the chi-square result and show how to display its small p-value
+  in scientific notation.
+- Give the rapid-test lesson a companion workbook and reconcile the negative-result counts with
+  the disease-status totals, yielding a baseline negative predictive value of 97.80%.
+
+### Developer Tests and Notes
+
+- Add independent numerical expectations for the four group lessons and fill the calculation
+  coverage gap for the existing dog-versus-cat lesson.
+- Scale the absolute tolerance for small nonzero calculation expectations so the verifier
+  rejects zero for the chi-square lesson's p-value.
+
 ## 2026-12-11
 
 ### Tutorial collection

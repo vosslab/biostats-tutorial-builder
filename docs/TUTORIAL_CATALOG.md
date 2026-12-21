@@ -1,6 +1,6 @@
 # Tutorial collection
 
-These 13 editable Markdown sources combine student instructions and starting workbook data.
+These editable Markdown sources combine student instructions and starting workbook data.
 Build one source from the repository root:
 
 ```bash
@@ -68,6 +68,19 @@ measurements or establish PETase-specific protein abundance or enzyme activity.
 [dog_cat_precision_recall.md](../tutorial_data/dog_cat/dog_cat_precision_recall.md)
 uses synthetic photo-search data to teach classification outcomes and rates, precision,
 recall (sensitivity), specificity, and Type I and Type II errors.
+
+## 2026 student group tutorials
+
+Each tutorial builds its own lesson and workbook bundle. The lessons retain the student groups'
+scenarios and artwork. Rapid Test generates 1,000 simulated patients from the group's four
+outcome counts.
+
+| Source | Method |
+| --- | --- |
+| [bacteria_battle.md](../tutorial_data/bacteria_battle/bacteria_battle.md) | Truncated chart axes, absolute difference, and percent increase |
+| [brain_rot.md](../tutorial_data/brain_rot/brain_rot.md) | Pooled sample standard deviation and signed Cohen's d |
+| [glowing_patient.md](../tutorial_data/glowing_patient/glowing_patient.md) | Chi-square goodness-of-fit test |
+| [rapid_test.md](../tutorial_data/rapid_test/rapid_test.md) | Positive and negative predictive value across prevalence scenarios |
 
 ## Validation evidence
 

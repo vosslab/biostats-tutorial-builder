@@ -16,6 +16,18 @@ def compile_tutorial(instructions: str, workbook: str = "") -> object:
 	return tutorial_lib.compiler.compile_source(source)
 
 
+def test_repeat_counts_generate_reproducible_observations() -> None:
+	"""Student lookups must agree across builds of the same outcome table."""
+	table = "### Sheet: Data\n\n| Repeat: Patient | Result |\n| --- | --- |\n| 2 | A |\n| 1 | B |"
+	first = compile_tutorial("- **Enter D2:** 1", table)
+	assert not first.has_errors
+	cells = first.worksheets[0].cells
+	assert cells == compile_tutorial("- **Enter D2:** 1", table).worksheets[0].cells
+	assert cells[4, 1].scalar.value == "Patient 0003"
+	assert sorted(cells[row, 2].scalar.value for row in range(2, 5)) == ["A", "A", "B"]
+	assert compile_tutorial("- **Enter D2:** 1", table.replace("2 | A", "-1 | A")).has_errors
+
+
 def test_scalar_fidelity_and_student_destinations() -> None:
 	workbook = '### Sheet: Data\n\n| "001" | `"=text"` | `=IF(A2="x\\|y",1,0)` |\n'
 	workbook += '| --- | --- | --- |\n| 0 | FALSE | |'

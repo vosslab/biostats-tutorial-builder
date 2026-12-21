@@ -117,6 +117,8 @@ def prepare_edit(path: pathlib.Path, request: WorksheetEdit) -> WorksheetEditRes
 	if document.has_errors:
 		raise WorksheetEditError("Source does not compile; correct it before editing coordinates")
 	sheet = _worksheet(document, request.sheet)
+	if any(region.repeated for region in sheet.regions):
+		raise WorksheetEditError("Edit the Repeat counts directly in the Markdown table.")
 	_validate_request(request, sheet)
 	if request.kind == "move-range":
 		transform = _move_transform(request, sheet)

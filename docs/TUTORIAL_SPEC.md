@@ -151,6 +151,23 @@ parser pads or truncates their cells. Reject overlapping table rectangles, even 
 values are blank or equal. Diagnose the two source locations and the first overlapping address.
 Reject tables extending beyond XLSX row/column limits. Do not reserve whole sheets in memory.
 
+### Simulated observations
+
+For simulated data, start the first header with `Repeat: ` followed by the observation label.
+Each nonnegative integer in that column gives the number of copies of the row.
+
+```markdown
+| Repeat: Patient | Test result |
+| --- | --- |
+| 2 | Positive |
+| 8 | Negative |
+```
+
+The workbook gets ten shuffled rows labeled `Patient 0001` through `Patient 0010` under
+`Patient`. The shuffle uses a fixed seed. Edit counts directly in Markdown, since
+`worksheet-edit` cannot reposition individual generated rows. Recheck any examples that
+name specific observations after changing counts.
+
 ### Cell values and types
 
 Parse cell content after Markdown table escaping, using this ordered convention:
