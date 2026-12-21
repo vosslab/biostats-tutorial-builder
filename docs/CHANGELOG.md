@@ -23,6 +23,7 @@
   in scientific notation.
 - Give the rapid-test lesson a companion workbook and reconcile the negative-result counts with
   the disease-status totals, yielding a baseline negative predictive value of 97.80%.
+- Synchronized shared style guides, tests, and repository support files from the starter template.
 
 ### Developer Tests and Notes
 
