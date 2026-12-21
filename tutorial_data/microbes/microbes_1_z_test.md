@@ -67,7 +67,6 @@ In this tutorial, you will use **Google Sheets** to conduct a **Z-test** using t
 2. Select the **"Microbial Z-Test"** worksheet; its source data are already supplied.
 3. Inspect the source observations before entering calculations.
 
-The original course spreadsheet remains a [source reference](https://docs.google.com/spreadsheets/d/1cAlU997q8IazW6wJhBwYRrrO2l6ls0yCAo3Rx9BlUY0/edit).
 
 4. The data in Column B represents the **Shannon Index** for microbial samples from Busse Woods.
 
@@ -255,4 +254,4 @@ You realize that the Z-test may not have been appropriate because of these assum
 
 In the next part of this tutorial, we will learn how to conduct a **T-test** when the population standard deviation is **unknown**, and the sample size is relatively small. The **T-test** adjusts for the extra uncertainty when estimating the population standard deviation from the sample, under the stated sampling assumptions.
 
-***...Ask the instructor for the next tutorial link.***
+Continue with **Microbes Part 2: T-Test**, the next lesson in the Microbial diversity section of the tutorial catalog.

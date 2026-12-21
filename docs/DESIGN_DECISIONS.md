@@ -7,6 +7,83 @@ the reasoning a later reader needs. Guidance Neil Voss states belongs in
 `docs/active_plans/decisions/`. [PROPAGATED HEADER - ENTRIES BELOW ARE YOURS]
 <!-- VENDORED HEADER: END -->
 
+### Render Pages from the tutorial compiler
+
+**Decision.** Build lesson pages from the existing compiler. Parse collection order, methods,
+scientific questions, and workbook groups from the tutorial catalog into typed records.
+Bundle the Atkinson Hyperlegible Next and Mono faces. Use Material for MkDocs for navigation
+and search, with small browser enhancements
+for copying formulas and opening figures.
+
+**Why.** Authors can correct a lesson once, and students can read and return to individual steps
+while working in a spreadsheet. Keeping lesson semantics in the compiler makes the site
+builder replaceable.
+
+**Consequence.** Publish `dist/` at the Pages project prefix. The source-to-output inventory
+stays in `tutorial_output/`. In April 2027, rehearse the Zensical migration with one frozen
+set of generated inputs and separate output directories for both builders. Target a
+late-spring switch after comparing URLs and fragments, search, figures, workbook downloads,
+and the full lesson walkthrough. Keep the last verified artifact available for restoration.
+
+**Owner.** [TUTORIAL_CATALOG.md](TUTORIAL_CATALOG.md),
+[web_catalog.py](../tutorial_lib/web_catalog.py),
+[web_renderer.py](../tutorial_lib/web_renderer.py), [mkdocs.yml](../mkdocs.yml), and
+[build_github_pages.sh](../build_github_pages.sh).
+
+### Declare shared starters in the catalog
+
+**Decision.** Offer a downloadable student XLSX with every web lesson. A catalog group with at
+least two lessons can declare a shared filename. Merge the sources in catalog order.
+An individual lesson's starter is named after its source stem.
+
+**Why.** The regression lessons build on earlier worksheet work. Students can return to work
+and reflections in their own copy as the lesson moves from one Part to the next.
+
+**Consequence.** Every Caffeine page resolves to the same seven-tab download. The renderer supplies
+generic continuation guidance. The lesson prose explains its setup and any Part-specific directions.
+
+**Owner.** [web_catalog.py](../tutorial_lib/web_catalog.py) and
+[TUTORIAL_SPEC.md](TUTORIAL_SPEC.md#website-and-starter-downloads).
+
+### Render web math as MathML
+
+**Decision.** Convert compiled inline and display math to native MathML during the web build.
+
+**Why.** The lesson can display mathematical notation with scripts disabled and use
+the browser's math semantics for assistive technology.
+
+**Consequence.** The renderer restricts the converter output to passive MathML. Spreadsheet
+formulas keep their exact source text in selectable code and the optional copy control.
+
+**Owner.** [web_renderer.py](../tutorial_lib/web_renderer.py).
+
+### Publish current lesson anchors
+
+**Decision.** Publish each lesson's canonical source-backed section anchors. Derive the outline,
+inventory, and release link map from the current build.
+
+**Why.** The site is in preproduction. Course links can be prepared from the first approved artifact.
+
+**Consequence.** When a source heading changes, regenerate the map and check the current fragment
+in the generated HTML before release.
+
+**Owner.** [web_renderer.py](../tutorial_lib/web_renderer.py) and
+[TUTORIAL_SPEC.md](TUTORIAL_SPEC.md#website-and-starter-downloads).
+
+### Build the standard Pages artifact
+
+**Decision.** Build `dist/index.html`, `dist/main.js`, and `dist/.nojekyll` locally and use
+the standard GitHub Actions Pages upload and deployment steps.
+
+**Why.** The build follows the shared repository contract in
+[GITHUB_PAGES_STYLE.md](GITHUB_PAGES_STYLE.md).
+
+**Consequence.** The local packaging command can generate a course link map and ZIP from
+the built site for handoff or recovery.
+
+**Owner.** [build_github_pages.sh](../build_github_pages.sh),
+[deploy-pages.yml](../deploy-pages.yml), and [USAGE.md](USAGE.md#verify-and-release-the-site).
+
 ### Student group tutorial adaptation
 
 **Decision.** Use one main Markdown source per group lesson to generate its student workbook
@@ -330,7 +407,7 @@ case preparation and typed comparison helpers, without a Google execution mode o
 **Decision.** A normal build accepts one or more Markdown sources. A multi-source build writes one
 shared workbook and separate DOCX/PDF files for each source.
 
-**Why.** Dr. Caffeine is assigned as three compact documents that work through the same six-tab
+**Why.** Dr. Caffeine is assigned as three compact documents that work through the same
 workbook. Keeping the source files separate preserves the ordinary authoring workflow.
 
 **Consequence.** All sources must declare compatible sheets; conflicting supplied cells stop

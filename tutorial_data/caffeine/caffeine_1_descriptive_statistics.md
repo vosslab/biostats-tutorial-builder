@@ -1,6 +1,6 @@
 # Dr. Caffeine's All-Nighter Academy: descriptive statistics
 
-This is tutorial 1 of 3. No previous tutorial is required. The supplied workbook contains all 25 observations from the [original class template](https://docs.google.com/spreadsheets/d/1mhOQhC_1hqnbvYItPT3y-V-_9l9q3pN7MtZDcOevaA0/edit?gid=0#gid=0); formula answers are blank.
+This is tutorial 1 of 3. No previous tutorial is required. The supplied workbook contains all 25 observations from the original class dataset; formula answers are blank.
 
 `Dr_Caffeines_All_Nighter_Academy_Student_Workbook.xlsx`
 

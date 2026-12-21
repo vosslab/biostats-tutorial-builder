@@ -4,6 +4,17 @@
 
 ### Additions and New Features
 
+- Add the pinned Material for MkDocs site build, bundle local interaction assets and Atkinson
+  fonts, and install Python dependencies in the inactive Pages workflow template.
+- Generate the public tutorial catalog, linked lesson steps, and student workbook downloads
+  from compiled tutorials. The three Dr. Caffeine Parts share one seven-tab starter.
+- Record source, page, fragment, asset, and workbook mappings in a local Pages inventory.
+- Add an optional local recovery ZIP and course link map generated from the Pages build.
+  The map lists the catalog, lesson routes, and workbook destinations.
+
+- Draft the full collection migration plan [tutorial_pages.md](active_plans/active/tutorial_pages.md) and
+  [tutorial_pages_tasks.md](active_plans/workstreams/tutorial_pages_tasks.md) for pairing
+  web tutorials with Google Sheets and rehearsing a late-spring Zensical migration.
 - Convert the four 2026 student group lessons to editable tutorial sources with student workbooks.
   They teach chart scaling, Cohen's d, chi-square goodness of fit, and diagnostic predictive values.
 - Add the group lessons to the collection and document how the student drafts were adapted.
@@ -12,6 +23,15 @@
 
 ### Fixes and Maintenance
 
+- Render authored math as native MathML and preserve image alternative text in the
+  lesson body and enlarged figure.
+- Parse the catalog into typed lesson and group records. Declare shared workbook filenames in the
+  catalog and merge in teaching order. Use the source stem for individual workbook filenames.
+- Run site input generation through `python3 -m tutorial_lib.web_build`. Preserve the standard
+  Pages build outputs and the artifact action's default hidden-file exclusions.
+- Publish only the canonical fragments for current headings in the preproduction site.
+- Replace legacy Microbes handoff links with the next lesson's name and its location in the
+  Microbial diversity section of the tutorial catalog.
 - Restore all six Brain-Rot cartoons, including the unanswered frame of the animated checkpoint.
   The imagined Senate victory invites students to question what their evidence supports.
 - Convert the 2026 student tutorial illustrations to WebP at quality 90, preserving
@@ -27,10 +47,32 @@
 
 ### Developer Tests and Notes
 
+- Verify 17 lesson-to-workbook links and all 15 starters, including Caffeine's shared seven-tab
+  workbook. Rebuild a disposable Babies source before and after a label correction and verify the
+  change in both the published HTML and its downloadable XLSX.
+- Run the binding, workbook, reflection, Markdown link, and web generation checks. All 265 tests passed.
+- Exercise the maintainer's release packager through its CLI in a subprocess. Verify the
+  project-prefixed course links and ZIP contents, and preserve the previous artifacts when a
+  download is missing.
+- Accept the local preproduction review after a clean dependency install and project-prefix
+  build. Verify 17 lessons, 15 workbooks, 354 inventoried anchors, and 897 local HTML references.
+  All 11 Playwright checks passed, and the recovery ZIP restored all 123 local files
+  byte-for-byte. The full suite reported 2,608 passes and the existing root-script budget failure.
+- Document the local Pages build and preview, project-prefix verification, release recovery,
+  and the rehearsal for the planned late-spring Zensical migration.
+- Record the D6 delimited-YAML lesson-title handling and add the Babies 3 reflection prompt
+  explaining that failure to reject does not establish equal means. The initial 17-page and
+  15-workbook counts, 18 LibreOffice cases, 11 Playwright cases, and `./check_codebase.sh`
+  pass are recorded in the tutorial-pages reports.
 - Add independent numerical expectations for the four group lessons and fill the calculation
   coverage gap for the existing dog-versus-cat lesson.
 - Scale the absolute tolerance for small nonzero calculation expectations so the verifier
   rejects zero for the chi-square lesson's p-value.
+
+### Decisions and Failures
+
+- The isolated D7 renamed-heading alias check passed during the initial review. The preproduction
+  follow-up drops that requirement and uses current generated fragments for release verification.
 
 ## 2026-12-11
 
@@ -709,3 +751,13 @@
   require fresh verification; see current reports under `active_plans/reports/`.
 - Historical review rasters and verification paths were moved with the selected output directory.
   Current evidence is under `tutorial_output/verification/`.
+
+### Tutorial pages source reconciliation
+
+- Removed unverified legacy Google Sheets destinations from tutorial setup prose. The generated
+  student XLSX and a student's personal copy are the supported spreadsheet path. Preserved the
+  Caffeine shared workbook and continuation instructions across its three parts.
+- Added a catalog-wide source, workbook, asset, credit, and destination inventory in
+  `docs/active_plans/reports/tutorial_pages_sources.md`.
+- Emit tutorial page titles as quoted YAML front matter so Zensical treats them as metadata
+  instead of visible lesson prose.

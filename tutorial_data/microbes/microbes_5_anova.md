@@ -81,7 +81,6 @@ method, so this calculation alone cannot establish a historical ecological trend
    need to copy the data into a new sheet.
 3. Keep the original observations intact while you calculate the results.
 
-The original course workbook remains a [source reference](https://docs.google.com/spreadsheets/d/1cAlU997q8IazW6wJhBwYRrrO2l6ls0yCAo3Rx9BlUY0/edit).
 Formula ranges end at row 101 to leave room for practice. The summary functions ignore empty
 cells; blank observations are not zeroes. Add hypothetical numeric data only within these ranges.
 

@@ -25,5 +25,8 @@ site/
 # Propagation preserves this section.
 # Template-only ignores.
 
+__pycache__/
+/test-results/
+
 /tutorial_output/
 /2026_Artifacts/

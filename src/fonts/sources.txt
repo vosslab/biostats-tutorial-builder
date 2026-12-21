@@ -1,0 +1,17 @@
+Atkinson Hyperlegible Next and Mono, version 2.001
+
+Both files contain the upright variable face and cover weights 200 through 800.
+The SIL Open Font License and copyright notices are in next_ofl.txt and mono_ofl.txt.
+
+Google Fonts revision ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9
+
+next.woff2
+https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/atkinsonhyperlegiblenext
+AtkinsonHyperlegibleNext[wght].ttf
+
+mono.woff2
+https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/atkinsonhyperlegiblemono
+AtkinsonHyperlegibleMono[wght].ttf
+
+Converted with fontTools 4.69.1 using `python3 -m fontTools.ttLib.woff2 compress`.
+The WOFF2 files retain the upstream glyph coverage and weight axes.

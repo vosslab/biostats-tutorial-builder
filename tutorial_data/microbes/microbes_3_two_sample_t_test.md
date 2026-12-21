@@ -65,7 +65,6 @@ Unlike the earlier **T-test**, where you compared the current microbial diversit
 2. Select the **"Two Sample T-Test"** worksheet; its source data are already supplied.
 3. Inspect the source observations before entering calculations.
 
-The original course spreadsheet remains a [source reference](https://docs.google.com/spreadsheets/d/1cAlU997q8IazW6wJhBwYRrrO2l6ls0yCAo3Rx9BlUY0/edit).
 
 Each year has 24 observations in rows 2:25. Formula ranges extend through row 101 for practice; empty observations are ignored, not treated as zeroes.
 
@@ -327,4 +326,4 @@ You realize that while the T-test compared the **means** from the two years, the
 
 In the next part of this tutorial, you will learn how to conduct an **F-test** to compare the **variances** in microbial diversity between **2014** and **2024**. This test will assess whether the **spread** of diversity values has changed, without identifying whether **environmental pressures** caused a change. Similar Shannon Index values alone do not demonstrate similar community composition, **homogenization**, or reduced **ecological resilience**. The results from this **F-test** may provide additional evidence to guide future **conservation efforts**.
 
-***...Ask the instructor for the next tutorial link.***
+Continue with **Microbes Part 4: F-Test**, the next lesson in the Microbial diversity section of the tutorial catalog.

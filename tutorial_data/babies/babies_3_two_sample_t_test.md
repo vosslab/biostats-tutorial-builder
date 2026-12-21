@@ -45,7 +45,9 @@
 
 ### Reflection Questions
 
-1. For the right-tailed alternative, state whether the data provide sufficient evidence that Joe's population mean is greater.
+1. For the alternative you chose before calculating the summaries, state whether the data provide
+   sufficient evidence that the population mean birth weights differ (two-tailed) or that Joe's
+   population mean birth weight is greater (right-tailed).
 
 ## Tutorial
 
@@ -84,11 +86,9 @@ if not heavier, than Joe's fried-food babies.
    hospitals' data.
 2. Make a personal copy of the workbook by going under **File** and "**Make a Copy**".
 3. Change the name of the spreadsheet by adding your name and perhaps the date.
-4. The original instructor template is available here: [Original instructor Google
-  Sheet](https://docs.google.com/spreadsheets/d/13gzEAw_zGJyWcNErpK2m_N8bBzrRKbyZpBHAbtytVsI/edit).
-   This link has no verified tab mapping. The generated workbook contains the complete original
-   data in `A1:C25`, with 24 babies in each group. Ranges through row 101 intentionally leave room
-   for practice additions; blank cells do not increase the sample sizes.
+4. The generated workbook contains the complete original data in `A1:C25`, with 24 babies in
+   each group. Ranges through row 101 intentionally leave room for practice additions; blank
+   cells do not increase the sample sizes.
 
 #### Before calculating summaries: choose the test
 
@@ -135,7 +135,7 @@ interpretation, regardless of which result the summaries or p-values suggest.
 
 ##### Substep: Determine the Type of Test
 
-When comparing two groups, like **"Joe's Hospital of Fried Foods"** and **"Green Vegetables Health
+When comparing two groups, like **"Joe's Hospital of Fried Foods"** and **"Green Veggies Health
 Center,"** you need to decide on the direction of your hypothesis:
 
 * **Two-Tailed Test:** This is used when you want to test if there is **any significant difference**
@@ -222,13 +222,16 @@ significance level of 0.05. Enter the significance level and decision formula on
 
 1. In cell **F8**, type [**"Interpretation."**](label:F8).
 2. In cell **G8**, write a brief interpretation of the test results based on the p-value and your
-   decision.
+   decision. For the two-tailed test, state whether the data provide sufficient evidence that the
+   hospitals' population mean birth weights differ. If you chose the right-tailed test, state
+   whether the data provide sufficient evidence that Joe's population mean birth weight is greater
+   than Green Veggies' population mean birth weight.
 
 ##### Example Interpretation:
 
-* "With a p-value of \[calculated value\], we \[reject/fail to reject\] the null hypothesis, for
-  the two-tailed test, indicating that the average weight of newborns at 'Joe's Hospital of Fried
-  Foods' \[is/is not\] significantly different from that of 'Green Vegetables Health Center.'"
+* "With a two-tailed p-value of \[calculated value\], we \[reject/fail to reject\] the null
+  hypothesis. The data provide \[sufficient/insufficient\] evidence that population mean birth
+  weights differ between 'Joe's Hospital of Fried Foods' and 'Green Veggies Health Center.'"
 
 Answer reflection question 1 in the reflection tab. Failing to reject does not establish equal means. These observational
 data do not establish a causal effect of either hospital's diet.

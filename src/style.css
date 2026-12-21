@@ -1,0 +1,484 @@
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("fonts/next.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible Mono";
+  src: url("fonts/mono.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+}
+:root {
+  --md-text-font: "Atkinson Hyperlegible Next";
+  --md-code-font: "Atkinson Hyperlegible Mono";
+  --header: #163b3c;
+  --on-header: #fbfaf6;
+  --ink: #163b3c;
+  --teal: #126b68;
+  --teal-strong: #0d504f;
+  --paper: #fbfaf6;
+  --surface: #fffefb;
+  --wash: #eef5f2;
+  --line: #c9d9d4;
+  --accent: #884121;
+  --warm: #f6e7d8;
+  --code: #f0f3f1;
+  --focus: #b95f35;
+  --control-size: 2rem;
+  color-scheme: light;
+  --md-default-bg-color: var(--paper);
+  --md-default-fg-color: var(--ink);
+  --md-primary-fg-color: var(--header);
+  --md-typeset-a-color: var(--teal-strong);
+  --md-accent-fg-color: var(--accent);
+  font-size-adjust: from-font;
+}
+[data-md-color-scheme="slate"] {
+  color-scheme: dark;
+  --ink: #e0eeeb;
+  --teal: #81d2c9;
+  --teal-strong: #a1e4db;
+  --paper: #172525;
+  --surface: #1d302f;
+  --wash: #203332;
+  --line: #3c5653;
+  --accent: #f0a27e;
+  --warm: #443027;
+  --code: #22302f;
+  --focus: #ffb08a;
+  --md-default-bg-color: var(--paper);
+  --md-default-fg-color: var(--ink);
+  --md-primary-fg-color: var(--header);
+  --md-typeset-a-color: var(--teal-strong);
+  --md-accent-fg-color: var(--accent);
+}
+@media (pointer: coarse) {
+  :root {
+    --control-size: max(2rem, 44px);
+  }
+}
+html {
+  scroll-padding-block-start: 3.5rem;
+}
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+button,
+input {
+  font-family: inherit;
+}
+.md-header {
+  background: var(--header);
+  border-block-end: 2px solid #c9915f;
+  color: var(--on-header);
+}
+.md-header .md-icon {
+  color: inherit;
+}
+/* Keep the hidden title within the header at narrow widths, including without script. */
+.md-header .md-header__title .md-header__topic {
+  transform: none;
+  transition: none;
+}
+.md-sidebar__scrollwrap {
+  overscroll-behavior: contain;
+}
+.md-nav__link {
+  border-radius: 0.25rem;
+}
+.md-nav__link:hover {
+  text-decoration: underline;
+}
+/* The catalog is the only primary navigation entry. Keep Material's mobile drawer. */
+@media (min-width: 76.25em) {
+  .md-sidebar--primary {
+    display: none;
+  }
+  .md-sidebar--secondary:not(:has(.md-nav__list)) {
+    display: none;
+  }
+}
+.md-sidebar--secondary .md-nav__title {
+  background: var(--paper);
+  box-shadow: none;
+  color: var(--ink);
+  font-weight: 750;
+}
+.md-sidebar--secondary .md-nav__list {
+  border-inline-start: 1px solid var(--line);
+}
+.md-main .md-content > .md-content__inner {
+  margin-inline: clamp(0.8rem, 3vw, 2rem);
+  margin-block-end: 2rem;
+}
+.md-main .md-content > .md-content__inner.md-typeset:has(.tutorial) {
+  max-inline-size: 74ch;
+  margin-inline: auto;
+  padding-inline: clamp(0.8rem, 3vw, 2rem);
+}
+.md-typeset {
+  font-size: 1rem;
+  line-height: 1.6;
+  overflow-wrap: break-word;
+}
+.md-typeset h1,
+.md-typeset h2,
+.md-typeset h3,
+.md-typeset h4 {
+  color: var(--ink);
+  font-weight: 720;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.md-typeset h1 {
+  font-size: clamp(1.85rem, 1.4rem + 2vw, 2.65rem);
+  line-height: 1.1;
+  margin: 0 0 0.7rem;
+}
+.md-typeset h2 {
+  margin-block-start: 2.15rem;
+  padding-block-start: 0.55rem;
+  border-block-start: 2px solid var(--line);
+  font-size: clamp(1.35rem, 1.2rem + 1vw, 1.7rem);
+}
+.md-typeset h3 {
+  margin-block-start: 1.4rem;
+  font-size: 1.2rem;
+}
+.md-typeset a:not(.headerlink) {
+  color: var(--teal-strong);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.16em;
+}
+.md-typeset a:hover {
+  color: var(--accent);
+}
+:is(
+  .md-nav__link,
+  .md-typeset a,
+  .md-typeset button,
+  .md-header a,
+  .figure-dialog button
+):focus-visible,
+.md-typeset :is(summary, .lesson-table):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.md-typeset code,
+.md-typeset pre {
+  font-family: var(--md-code-font), ui-monospace, monospace;
+  font-weight: 400;
+  font-size-adjust: from-font;
+}
+.md-typeset :not(pre) > code {
+  background: var(--code);
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  padding: 0.12em 0.32em;
+  white-space: break-spaces;
+}
+.md-typeset pre {
+  background: var(--code);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  color: var(--ink);
+  line-height: 1.5;
+}
+.worksheet-action:has(.formula) {
+  align-items: start;
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-inline-start: 0.25rem solid var(--teal);
+  border-radius: 0.4rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.55rem;
+  margin-block-start: 0.4rem;
+  padding: 0.55rem 0.7rem;
+}
+.worksheet-target {
+  color: var(--teal-strong);
+  font-size: 0.9em;
+}
+.worksheet-action:not(:has(.formula)) > .worksheet-target {
+  background: var(--wash);
+  border-radius: 0.2rem;
+  box-decoration-break: clone;
+  padding-inline: 0.2em;
+}
+.worksheet-action:has(.formula) > .worksheet-target {
+  font-weight: 650;
+  flex-basis: 100%;
+}
+.md-typeset .worksheet-action > :is(.formula-line, code.formula) {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.25rem;
+  color: var(--ink);
+  flex: 1 1 18rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  min-inline-size: 0;
+  padding: 0.38rem 0.5rem;
+}
+.md-typeset .formula-line code.formula {
+  background: none;
+  border: 0;
+  font-size: inherit;
+  padding: 0;
+}
+.md-typeset .download-workbook,
+.worksheet-action .copy-formula,
+.figure-dialog button {
+  background: var(--teal-strong);
+  border: 1px solid var(--teal-strong);
+  border-radius: 0.3rem;
+  color: var(--paper);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 650;
+  min-block-size: var(--control-size);
+  padding: 0.3rem 0.7rem;
+}
+.md-typeset .download-workbook {
+  display: inline-block;
+}
+.md-typeset .download-workbook:hover,
+.worksheet-action .copy-formula:hover,
+.figure-dialog button:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--paper);
+}
+.copy-status {
+  color: var(--ink);
+  flex-basis: 100%;
+  font-size: 0.88rem;
+}
+.copy-status:empty {
+  position: absolute;
+}
+.md-typeset .lesson-catalog-link {
+  font-size: 0.86rem;
+  font-weight: 650;
+  margin-block: 0 0.65rem;
+}
+.lesson-setup {
+  background: var(--wash);
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  margin-block: 1rem;
+  padding: 0.8rem 1rem;
+}
+.lesson-setup > :first-child {
+  margin-block-start: 0;
+}
+.lesson-setup > :last-child {
+  margin-block-end: 0;
+}
+.md-typeset .lesson-setup h2 {
+  border: 0;
+  font-size: 1.2rem;
+  padding: 0;
+}
+.md-typeset .lesson-outline {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 0.4rem;
+  color: var(--ink);
+  font-size: 0.92rem;
+  padding: 0;
+}
+.md-typeset .lesson-outline summary {
+  background: var(--wash);
+  border-radius: 0.35rem;
+  cursor: pointer;
+  margin: 0;
+  min-block-size: var(--control-size);
+  padding-block: 0.38rem;
+  padding-inline: 0.75rem 1.8rem;
+}
+/* Material adds an admonition icon as well as the disclosure arrow. */
+.md-typeset .lesson-outline summary::before {
+  content: none;
+}
+.md-typeset .lesson-outline ul {
+  list-style: none;
+  margin: 0;
+  padding: 0.5rem 0.75rem;
+}
+.md-typeset .lesson-outline li {
+  margin: 0;
+}
+.md-typeset .lesson-outline .outline-part {
+  margin-block-start: 0.4rem;
+  font-weight: 700;
+}
+.lesson-outline .outline-substep {
+  padding-inline-start: 0.9rem;
+}
+.lesson-outline a {
+  display: inline-block;
+  min-block-size: 24px;
+  padding-block: 0.15rem;
+}
+.md-typeset figure {
+  margin: 1.5rem auto;
+  max-width: 100%;
+}
+.md-typeset figure > a {
+  display: inline-block;
+  max-width: 100%;
+}
+.md-typeset figure img {
+  border: 1px solid var(--line);
+  border-radius: 0.45rem;
+  box-shadow: 0 0.3rem 1rem rgb(19 54 51 / 12%);
+  height: auto;
+  max-height: 62vh;
+  max-width: 100%;
+  object-fit: contain;
+}
+.md-typeset figure > a:focus-visible img {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+.md-typeset figcaption {
+  color: var(--ink);
+  font-size: 0.9rem;
+  margin-block-start: 0.45rem;
+}
+.md-typeset .lesson-table .md-typeset__scrollwrap {
+  margin-inline: 0;
+  overflow: visible;
+}
+.md-typeset .lesson-table .md-typeset__table {
+  display: block;
+  padding-inline: 0;
+}
+.tutorial .lesson-table {
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+.md-typeset .lesson-table table:not([class]) {
+  display: table;
+  font-size: 0.85rem;
+  inline-size: 100%;
+}
+.md-typeset .lesson-table th {
+  background: var(--wash);
+  color: var(--ink);
+}
+.tutorial math {
+  color: inherit;
+}
+.tutorial math[display="block"] {
+  margin-block: 0.7rem;
+}
+.md-typeset h1:has(~ .tutorial-catalog) + p {
+  color: var(--teal-strong);
+  margin: 0 0 1rem;
+}
+.md-typeset .tutorial-catalog h2 {
+  border-block-start: 1px solid var(--line);
+  font-size: 1.55rem;
+  margin-block: 1.3rem 0.55rem;
+  padding-block-start: 0.65rem;
+  text-wrap: wrap;
+}
+.catalog-lessons {
+  display: grid;
+  gap: 0.7rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 13.5rem), 1fr));
+}
+.catalog-lesson {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-block-start: 3px solid var(--teal);
+  border-radius: 0.45rem;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-inline-size: 0;
+  padding: 0.75rem 0.85rem;
+}
+.catalog-lesson:focus-within,
+.catalog-lesson:hover {
+  border-color: var(--teal);
+}
+.md-typeset .catalog-lesson h3 {
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+  line-height: 1.24;
+  margin: 0;
+  text-wrap: wrap;
+}
+.md-typeset .catalog-lesson p {
+  font-size: 0.9rem;
+  line-height: 1.4;
+  margin: 0.5rem 0 0;
+}
+.md-typeset .catalog-question strong {
+  font-weight: 700;
+}
+.md-typeset .catalog-method {
+  background: var(--warm);
+  border-radius: 0.25rem;
+  color: var(--accent);
+  padding: 0.25rem 0.45rem;
+}
+.figure-dialog {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+  color: var(--ink);
+  max-height: 92dvh;
+  max-width: min(96vw, 90rem);
+  padding: 0.75rem;
+  width: max-content;
+}
+.figure-dialog::backdrop {
+  background: rgb(5 18 18 / 78%);
+}
+.figure-dialog img {
+  display: block;
+  height: auto;
+  max-height: calc(92dvh - 5rem);
+  max-width: 100%;
+  object-fit: contain;
+}
+.figure-dialog__bar {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+  margin-block-end: 0.6rem;
+}
+.figure-dialog__caption {
+  font-size: 0.95rem;
+  margin: 0;
+}
+.copy-failed {
+  color: #8f321f;
+}
+[data-md-color-scheme="slate"] .copy-failed {
+  color: #ffb19a;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -2,7 +2,7 @@
 
 **Z-Test Tutorial for BIOL 318/418**
 
-![][image1]
+![Illustration of Joe's Hospital of Fried Foods, with the hospital building and a roadside sign advertising fried foods.][image1]
 
 A **Z-test** is a statistical test used when you want to know if the average of your sample is
 meaningfully different from a known population mean. It works by comparing the sample mean to the
@@ -118,9 +118,6 @@ that fried foods cause a change in birth weight.
 4. Copy the data table from **"Datas for Part 1 and 2"** and paste it into **"Part 1 National
    Z-Test"** to practice the original workflow or reset your practice edits. The working sheet
    already contains the same 24 observations.
-5. The original instructor template is available here: [Original instructor Google
-  Sheet](https://docs.google.com/spreadsheets/d/1A3hMTmSyL8Z-8v2K7Zit27SYXdgzQ7fHGqxqR7kCAPU/edit).
-   It has no verified tab mapping; use the generated workbook for this tutorial.
 
 There are 24 supplied weights in rows 2-25. The formulas deliberately include
 blank rows through row 40 so you can extend the data in the practice task.
@@ -218,7 +215,7 @@ Both p-values and decisions are calculated so you can compare the two approaches
 right-tailed test chosen from Joe's claim when reporting the result; do not choose between the tests
 based on which p-value is smaller.
 
-![][image9]
+![Standard normal distribution curve centered at zero, with shaded regions marking one, two, and three standard deviations.][image9]
 
 #### Step: Make a Decision Using an IF Statement
 
@@ -284,7 +281,7 @@ estimating it from this sample calls for a T-test. A sample smaller than 30 does
 invalidate a Z-test, but the sample's distribution and assumptions also matter. Until you redo the
 analysis properly, you're disqualified from the Baby Butter Ball Award."
 
-![][image10]
+![Protesters outside Joe's hospital hold signs criticizing Joe and the committee and arguing that the t-test was created by only a student.][image10]
 
 Joe's heart sank. As the news spread, protesters gathered outside the hospital. Some were angry with
 Joe, holding signs that read "You Should Know Better" and "Joe is a Fraud." Others blamed the Butter

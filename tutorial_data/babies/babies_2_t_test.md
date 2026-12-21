@@ -2,7 +2,7 @@
 
 **T-Test Tutorial for BIOL 318/418**
 
-![][image1]
+![Black-and-white illustration of a baby statue holding a butter ball in a museum gallery.][image1]
 
 A **T-test** is a statistical test used when you want to know if the average of your sample is
 meaningfully different from a known value, but you cannot assume the population standard deviation

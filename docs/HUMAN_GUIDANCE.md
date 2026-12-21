@@ -8,6 +8,14 @@ origin belongs there too. Rules: [REPO_STYLE.md](REPO_STYLE.md).
 [PROPAGATED HEADER - ENTRIES BELOW ARE YOURS]
 <!-- VENDORED HEADER: END -->
 
+- My tutorials use Google Docs for prose and Google Sheets for calculations. Migrate the entire
+  tutorial collection to GitHub Pages for prose in one release. Keep Google Sheets for calculations.
+- I plan to migrate to Zensical in late spring.
+- Keep my existing GitHub Pages process. Follow [GITHUB_PAGES_STYLE.md](GITHUB_PAGES_STYLE.md)
+  and keep release tooling simple.
+- The tutorial site is still in preproduction. Use the current lesson anchors in the release link
+  map. Remove the old-fragment compatibility requirement before the first release.
+
 - Convert my 2026 student group tutorials from `LOCAL_ONLY` into proper tutorials using this
   repository. Give each tutorial the level of polish it needs.
 - Use most of the student tutorial artwork. It adds flavor and creativity that the tutorials

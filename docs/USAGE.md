@@ -33,6 +33,86 @@ gridlines drawn behind the points. Rebuild the release afterward to embed the up
 Choose a lesson from [TUTORIAL_CATALOG.md](TUTORIAL_CATALOG.md), including the explicitly
 synthetic PETase calibration example.
 
+## Build and preview the website
+
+Use the Python environment described in [INSTALL.md](INSTALL.md) and the Node major in
+[deploy-pages.yml](../deploy-pages.yml). From the repository root, install the Python
+requirements and the locked Node dependencies.
+
+```bash
+source source_me.sh && python3 -m pip install -r pip_requirements.txt
+npm ci --no-audit
+./build_github_pages.sh
+node tests/playwright/helper_server.mjs
+```
+
+Open <http://127.0.0.1:4173/biostats-tutorial-builder/>. The preview serves `dist/` at the
+same project prefix used by GitHub Pages. Keep the server running while you preview and
+stop it with Ctrl+C before running Playwright. The website build uses Python and Node
+and skips LibreOffice. The build script runs `python3 -m tutorial_lib.web_build` to generate
+the site inputs before Material for MkDocs builds `dist/`.
+
+### Preview an authoring change
+
+1. Edit the lesson Markdown in `tutorial_data/` and keep its images beside the source.
+   For a new lesson, add its source link, method, and scientific question to the appropriate
+   table in [TUTORIAL_CATALOG.md](TUTORIAL_CATALOG.md). The table order sets teaching order
+   and the merge order for a shared workbook. See the catalog authoring contract in
+   [TUTORIAL_SPEC.md](TUTORIAL_SPEC.md#website-and-starter-downloads).
+2. Run `./build_github_pages.sh` and reload the catalog. Open the lesson, follow its
+   step links, and compare its formula and cell directions with the downloaded workbook.
+   For Caffeine, work through all three Parts in the same workbook copy.
+3. Check `tutorial_output/pages_inventory.json` when a route, asset, or download needs
+   tracing back to its source. The generator rewrites `tutorial_output/pages_input/` on
+   each build. Apply corrections to the source or catalog and rebuild.
+
+When renaming a heading, rebuild and check that the lesson outline links directly to the
+renamed heading and that `tutorial_output/pages_inventory.json` records the current fragment.
+
+### Verify and release the site
+
+Install [pip_requirements-dev.txt](../pip_requirements-dev.txt) for pytest and run
+`./devel/setup_playwright.sh` once to install the Playwright browsers. Run the release
+checks locally before pushing.
+
+```bash
+./check_codebase.sh
+source source_me.sh && python3 -m pytest \
+  tests/test_tutorial_web.py tests/test_web_catalog.py \
+  tests/test_package_tutorial_pages.py tests/test_markdown_links.py
+./build_github_pages.sh
+./run_playwright_tests.sh
+```
+
+Review the catalog, step links, illustrations, search, and workbook downloads under the
+project prefix. Use a half-width browser alongside the workbook as well as a full-width
+browser. Reopen the XLSX starters and check that student work areas are blank.
+The browser and XLSX checks provide local evidence.
+
+[deploy-pages.yml](../deploy-pages.yml) is an inactive workflow template. For an authorized
+release, activate it under `.github/workflows/` and select GitHub Actions as the Pages source.
+The build checks `dist/index.html`, `dist/main.js`, and `dist/.nojekyll`. The workflow uploads
+`dist/` using the artifact action's default hidden-file exclusions. Preserve the last verified
+build and its source revision before deploying. Check public lesson and workbook links before
+changing course links together. [GITHUB_PAGES_STYLE.md](GITHUB_PAGES_STYLE.md)
+
+If local checks fail, keep the prior course links. If a deployed release fails, republish the
+previously verified build through Pages. For a first release with no prior website artifact, restore the
+existing course Docs links. Then fix the source of the failure and repeat the local and public
+checks.
+
+### Save a local recovery copy
+
+After a successful site build, you can archive the current `dist/` tree for local recovery.
+
+```bash
+source source_me.sh && python3 -m devel.package_tutorial_pages
+```
+
+The command writes `tutorial_output/tutorial_pages_release.zip` and
+`tutorial_output/tutorial_pages_course_links.md`. The course link map contains the catalog,
+lesson routes, and workbook destinations. The private inventory records heading fragments.
+
 ## Validate and build
 
 Lint checks one source without writing output files:

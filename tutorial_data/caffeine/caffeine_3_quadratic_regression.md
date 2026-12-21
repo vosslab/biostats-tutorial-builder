@@ -256,7 +256,8 @@ Now that we've officially run our linear regression, Dr. Caffeine is staring at 
 
 ##### Substep: Open the workbook
 
-1. Open the supplied workbook, or continue with your copy from Parts 1 and 2. Open **Quadratic Regression**, where A1:B26 contains all 25 paired observations, and record written responses in the reflection tab. A fresh workbook works for this Part; you do not need completed Part 2 cells.
+1. If you already made a personal copy in Part 1 or 2, continue in that same copy; do not make another copy. Otherwise, open **Dr_Caffeines_All_Nighter_Academy_Student_Workbook.xlsx** in Google Sheets, choose **File > Make a copy**, and name it `Dr. Caffeine - Your Name - Date`.
+2. In that personal copy, open **Quadratic Regression**. Cells A1:B26 contain all 25 paired observations. Record written responses in the reflection tab. You can start with a fresh copy; completed Part 2 cells are not required.
 
 ##### Substep: Create the comparison scatterplot
 

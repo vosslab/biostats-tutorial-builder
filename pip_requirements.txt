@@ -5,3 +5,5 @@ openpyxl
 pypdf
 Pillow
 lxml  # XML parsing for imported and generated Office packages
+mkdocs-material==9.8.2  # pinned site builder and theme for the tutorial release
+latex2mathml==3.81.1  # native browser math for tutorial pages

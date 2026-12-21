@@ -15,10 +15,10 @@ One authored Markdown file contains list-authored instructions and table-authore
 A single-source build produces a DOCX tutorial, an XLSX student workbook, and a PDF exported from
 that DOCX through LibreOffice. A multi-source build produces one DOCX and PDF for each source plus
 one compatible shared XLSX workbook. The editable files target Word, Excel, and Google Docs/Sheets
-presentation. Uploading or importing files to Google services is always outside this workflow.
-HTML output is outside the initial scope.
+presentation. A separate collection build publishes static lesson pages and their XLSX starters.
+Uploading or importing files to Google services is always outside this workflow.
 
-The Markdown file is the source of truth after migration. DOCX, XLSX, and PDF are generated outputs.
+The Markdown file is the source of truth. HTML, DOCX, XLSX, and PDF are generated outputs.
 Local image companions are allowed; single-source means one content specification, not that every
 image must be embedded in its text. Editing generated documents does not update the Markdown.
 
@@ -535,6 +535,46 @@ formula strings. Compare logical contents, not ZIP bytes or application-generate
 The representation supports teaching data, not preserved charts, macros, pivots, merged cells,
 conditional formatting, or arbitrary styles. Initial generation does not create charts merely
 because the tutorial instructs students to create them.
+
+### Website and starter downloads
+
+[TUTORIAL_CATALOG.md](TUTORIAL_CATALOG.md) lists the lesson sources and supplies their teaching
+order, statistical methods, scientific questions, and workbook groups. The generator reads these
+entries into typed group and lesson records. It uses the same compiled lesson and workbook
+models as the Office exporters and renders the authored prose,
+illustrations, reflections, and numbered instruction sequence. Worksheet actions keep their
+compiled worksheet and cell or range targets. A formula copy control copies the compiled
+formula exactly. Formulas remain selectable and instructional content remains readable with
+scripts disabled. Render authored inline and display math as native MathML and carry authored image
+alternative text into the rendered figures.
+
+Each lesson has a directory URL based on its source stem. Its outline links to the canonical
+fragments of its current compiled headings. The catalog, lesson links, figures, and workbook
+URLs resolve under the `/biostats-tutorial-builder/` project prefix.
+
+Each lesson offers a student XLSX. The default filename is `<source_stem>.xlsx`. To share a
+starter across two or more lessons in a catalog group, place the declaration below the group's
+heading and before its source table.
+
+```markdown
+Shared workbook: `filename.xlsx`
+```
+
+The source rows set the workbook merge order. The renderer supplies generic continuation guidance.
+The lesson prose supplies setup and any instructions specific to that lesson.
+
+The three Dr. Caffeine Parts link to one seven-tab workbook.
+The tabs are `Data`, `Sample Mean`, `Part 1 Reflection`, `Linear Regression`,
+`Part 2 Reflection`, `Quadratic Regression`, and `Part 3 Reflection`, in that order.
+Other lessons each have their own download. Seed data and blank student work areas follow
+the same XLSX rules as Office exports.
+
+`python3 -m tutorial_lib.web_build` writes the site inputs to `tutorial_output/pages_input/`
+and records source, page, fragment, asset, and workbook mappings in
+`tutorial_output/pages_inventory.json`.
+Material for MkDocs builds `dist/` from the generated site inputs and the bundled styles,
+scripts, and fonts. The inventory is local build evidence. Only `dist/` is published.
+See [USAGE.md](USAGE.md#build-and-preview-the-website) for preview and release steps.
 
 ### PDF and publication
 

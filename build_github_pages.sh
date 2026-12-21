@@ -1,79 +1,42 @@
 #!/usr/bin/env bash
-# build_github_pages.sh - canonical production build for GitHub Pages.
-#
-# Front door: run this directly as ./build_github_pages.sh. It is the
-# interface for everyone, no npm knowledge required. The npm run build
-# alias is an optional mirror that points right back at this script.
-#
-# Contract:
-#   - Wipes dist/ from scratch.
-#   - Use the project's local release checks for type-checking and tests.
-#   - Resolves the entry: src/main.ts preferred, src/init.ts legacy fallback.
-#     Aborts with an actionable error if neither exists.
-#   - Verifies src/index.html and src/style.css exist before copying;
-#     aborts with an actionable error if missing.
-#   - Verifies src/index.html references dist/main.js with a module script
-#     tag (warns if missing -- the page will load but main.js is dead).
-#   - Bundles the entry into dist/main.js with esbuild (ESM, es2020,
-#     browser, minified, with sourcemap).
-#   - Copies src/index.html and src/style.css into dist/.
-#   - Writes dist/.nojekyll so GitHub Pages serves files starting with _.
-#   - Asserts dist/index.html and dist/main.js exist before exiting.
-#
-# Hard rule: never produces single-file output. ESM only.
-
+# Generate tutorial pages, bundle the optional interaction, and build Pages output.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 
-# Resolve entry point.
-if [ -f "src/main.ts" ]; then
-	ENTRY="src/main.ts"
-elif [ -f "src/init.ts" ]; then
-	ENTRY="src/init.ts"
-	echo "WARNING: using legacy src/init.ts. Rename to src/main.ts." >&2
-else
-	echo "ERROR: no entry point. Create src/main.ts (preferred) or src/init.ts." >&2
+if [ ! -f tutorial_lib/web_build.py ]; then
+	echo "ERROR: missing tutorial_lib/web_build.py" >&2
+	exit 1
+fi
+if [ ! -f src/main.ts ] || [ ! -f src/style.css ] || [ ! -s src/fonts/next.woff2 ] || [ ! -s src/fonts/mono.woff2 ]; then
+	echo "ERROR: expected src/main.ts, src/style.css, and the bundled font files in src/fonts" >&2
+	exit 1
+fi
+if [ ! -x node_modules/.bin/esbuild ]; then
+	echo "ERROR: install project dependencies with npm ci and pip before building" >&2
 	exit 1
 fi
 
-# Verify required static assets before any destructive step.
-for required in src/index.html src/style.css; do
+# Run as a module from the repository root so Python resolves project packages
+# without environment-specific PYTHONPATH additions.
+python3 -m tutorial_lib.web_build
+
+PAGES_INPUT="tutorial_output/pages_input"
+test -f "$PAGES_INPUT/index.md" || { echo "ERROR: generator did not create $PAGES_INPUT/index.md" >&2; exit 1; }
+if [ ! -d "$PAGES_INPUT/workbooks" ] || [ -z "$(find "$PAGES_INPUT/workbooks" -type f -name '*.xlsx' -print -quit)" ]; then
+	echo "ERROR: generator did not place workbook downloads in $PAGES_INPUT/workbooks" >&2
+	exit 1
+fi
+cp src/style.css "$PAGES_INPUT/style.css"
+./node_modules/.bin/esbuild src/main.ts --bundle --format=esm --target=es2020 --platform=browser --minify --outfile="$PAGES_INPUT/main.js"
+rm -rf "$PAGES_INPUT/fonts"
+cp -R src/fonts "$PAGES_INPUT/fonts"
+
+python3 -m mkdocs build --clean --strict
+touch dist/.nojekyll
+for required in dist/index.html dist/main.js dist/.nojekyll; do
 	if [ ! -f "$required" ]; then
-		echo "ERROR: required source file missing: $required" >&2
-		case "$required" in
-			src/index.html)
-				echo "  Create src/index.html with a <script type=\"module\" src=\"main.js\"></script> tag." >&2 ;;
-			src/style.css)
-				echo "  Create src/style.css (empty file is fine)." >&2 ;;
-		esac
+		echo "ERROR: Pages build did not produce $required" >&2
 		exit 1
 	fi
 done
-
-# Soft-warn if index.html does not reference main.js as an ES module.
-if ! grep -Eq '<script[^>]+type="module"[^>]+src="(\./)?main\.js"' src/index.html; then
-	echo "WARNING: src/index.html does not appear to load main.js as an ES module." >&2
-	echo "  Expected tag: <script type=\"module\" src=\"main.js\"></script>" >&2
-	echo "  Build will proceed; the page may render but main.js will not run." >&2
-fi
-
-rm -rf dist
-mkdir -p dist
-
-./node_modules/.bin/esbuild "$ENTRY" \
-	--bundle \
-	--format=esm \
-	--target=es2020 \
-	--platform=browser \
-	--minify \
-	--sourcemap \
-	--outfile=dist/main.js
-
-cp src/index.html dist/index.html
-cp src/style.css dist/style.css
-touch dist/.nojekyll
-
-test -f dist/index.html
-test -f dist/main.js
-
 echo "Built dist/ (GitHub Pages-ready)."

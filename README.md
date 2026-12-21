@@ -1,7 +1,8 @@
 # biostats-tutorial-builder
 
-Create a biology tutorial for classmates in one plain-text file. Write the lesson and design the
-spreadsheet; the compiler formats your work as editable Word, PDF, and Excel files.
+Create a biology tutorial and its student workbook for classmates in one plain-text file.
+The compiler builds a browsable lesson catalog with Excel starters and exports Word, PDF,
+and Excel files for classroom use.
 
 ## Your contribution matters
 

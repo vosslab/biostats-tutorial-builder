@@ -73,7 +73,6 @@ In environmental data, like microbial diversity in a forest preserve, the **popu
 2. Select the **"Microbial T-Test"** worksheet; its source data are already supplied.
 3. Inspect the source observations before entering calculations.
 
-The original course spreadsheet remains a [source reference](https://docs.google.com/spreadsheets/d/1cAlU997q8IazW6wJhBwYRrrO2l6ls0yCAo3Rx9BlUY0/edit).
 
 4. The data in Column B represents the **Shannon Index** for microbial samples from Busse Woods.
 
@@ -271,4 +270,4 @@ By comparing your current data from **2024** with diversity data collected in **
 
 In the next part of this tutorial, we will learn how to conduct a **Two Sample T-test**, which allows for a direct comparison between **two different datasets**. By comparing microbial diversity from **Busse Woods in 2014** with your current data from **2024**, you will gain insights into how the ecosystem has changed over the past decade. This analysis could reveal a difference in mean diversity, without identifying whether **urbanization** or **climate change** caused it. The findings from this comparison may provide stronger evidence to support conservation efforts and inform future environmental policies.
 
-***...Ask the instructor for the next tutorial link.***
+Continue with **Microbes Part 3: Two-Sample T-Test**, the next lesson in the Microbial diversity section of the tutorial catalog.

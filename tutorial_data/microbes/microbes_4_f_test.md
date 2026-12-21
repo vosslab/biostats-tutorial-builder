@@ -77,7 +77,6 @@ measurements, use a variance comparison that accounts for dependence before draw
    need to copy the data into a new sheet.
 3. Keep the original observations intact while you calculate the results.
 
-The original course workbook remains a [source reference](https://docs.google.com/spreadsheets/d/1cAlU997q8IazW6wJhBwYRrrO2l6ls0yCAo3Rx9BlUY0/edit).
 Formula ranges end at row 101 to leave room for practice. The summary functions ignore empty
 cells; blank observations are not zeroes. Add hypothetical numeric data only within these ranges.
 
@@ -330,6 +329,4 @@ With all the data in hand, you can now analyze how microbial diversity has shift
 
 This analysis will test whether at least one year mean differs. Establishing when declines began, whether periods of stability existed, or whether species composition became more **homogeneous** requires additional analyses and evidence.
 
-***...Ask the instructor for the next tutorial link.***
-
-[https://docs.google.com/document/d/1xkWsWENaOLRHUk6MO50anhL4DEbjmK8_xBmj22k3tts/edit](https://docs.google.com/document/d/1xkWsWENaOLRHUk6MO50anhL4DEbjmK8_xBmj22k3tts/edit)
+Continue with **Microbes Part 5: ANOVA**, the next lesson in the Microbial diversity section of the tutorial catalog.

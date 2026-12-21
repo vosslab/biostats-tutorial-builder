@@ -279,10 +279,8 @@ Basically, we're testing whether there is evidence of a straight-line relationsh
 
 #### Step: **Set Up Your Google Sheet**
 
-1. Open **Dr_Caffeines_All_Nighter_Academy_Student_Workbook.xlsx** in Google Sheets, containing the template data created by your favorite grad students.
-2. Make a personal copy under **File > Make a copy**.
-3. Name your copy `Dr. Caffeine - Your Name - Date`.
-4. Use the **Linear Regression** tab throughout; A1:B26 contains all 25 paired observations. Keep each student's pair together. Enter each formula in its named cell, including the opening =, then press Enter. Record written responses in the reflection tab.
+1. If you already made a personal copy in Part 1, continue in that same copy. Otherwise, open **Dr_Caffeines_All_Nighter_Academy_Student_Workbook.xlsx** in Google Sheets, then choose **File > Make a copy** and name it `Dr. Caffeine - Your Name - Date`.
+2. In your personal copy, use the **Linear Regression** tab; A1:B26 contains all 25 paired observations. Keep each student's pair together. Enter each formula in its named cell, including the opening =, then press Enter. Record written responses in the reflection tab.
 
 #### Step: **Identify Variables**
 
