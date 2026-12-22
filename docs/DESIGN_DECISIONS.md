@@ -7,6 +7,18 @@ the reasoning a later reader needs. Guidance Neil Voss states belongs in
 `docs/active_plans/decisions/`. [PROPAGATED HEADER - ENTRIES BELOW ARE YOURS]
 <!-- VENDORED HEADER: END -->
 
+### Keep browser checks in devel
+
+**Decision.** Keep the build-aware Playwright runner beside its setup script in `devel/`.
+
+**Why.** Browser checks are maintainer work. This keeps the six root script slots available
+for the tutorial CLI, shell setup, and shared build, preview, check, and dependency commands.
+
+**Consequence.** Use `./devel/run_playwright_tests.sh --build` for a fresh browser run.
+The Pages workflow still calls `./build_github_pages.sh`.
+
+**Owner.** [run_playwright_tests.sh](../devel/run_playwright_tests.sh)
+
 ### Render Pages from the tutorial compiler
 
 **Decision.** Build lesson pages from the existing compiler. Parse collection order, methods,

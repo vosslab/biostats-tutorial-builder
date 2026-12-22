@@ -81,7 +81,7 @@ source source_me.sh && python3 -m pytest \
   tests/test_tutorial_web.py tests/test_web_catalog.py \
   tests/test_package_tutorial_pages.py tests/test_markdown_links.py
 ./build_github_pages.sh
-./run_playwright_tests.sh
+./devel/run_playwright_tests.sh
 ```
 
 Review the catalog, step links, illustrations, search, and workbook downloads under the

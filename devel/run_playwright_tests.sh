@@ -3,7 +3,7 @@
 set -euo pipefail
 
 usage() {
-	printf '%s\n' "Usage: run_playwright_tests.sh [-h|--help] [--build] [PLAYWRIGHT_ARGS...]" \
+	printf '%s\n' "Usage: $0 [-h|--help] [--build] [PLAYWRIGHT_ARGS...]" \
 		"" "  -h, --help  Print this help and exit 0." \
 		"  --build      Force a dist/ rebuild before running tests."
 }

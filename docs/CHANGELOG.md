@@ -23,6 +23,8 @@
 
 ### Fixes and Maintenance
 
+- Move the Playwright runner to `devel/run_playwright_tests.sh` beside browser setup.
+  This brings the root script count down to six and preserves the Pages build command.
 - Render authored math as native MathML and preserve image alternative text in the
   lesson body and enlarged figure.
 - Parse the catalog into typed lesson and group records. Declare shared workbook filenames in the
